@@ -2,6 +2,11 @@
 
 A tourism website for Mabini, Batangas and the Anilao coast, with a built-in content manager (CMS). It has sections for destinations, resorts, hotels, activities and announcements.
 
+**Live site:** https://sirjosh180.github.io/Mabini_Tourism/  
+**Admin portal:** https://sirjosh180.github.io/Mabini_Tourism/admin.html
+
+The site is served by GitHub Pages from the `gh-pages` branch. To serve it straight from `main` instead, choose `main` under Settings > Pages.
+
 ## Features
 
 - Blue, responsive one-page site that works in light and dark mode
