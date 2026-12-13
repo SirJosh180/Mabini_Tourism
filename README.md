@@ -15,6 +15,7 @@ A tourism website for Mabini, Batangas and the Anilao coast, with a built-in con
 
 ```
 index.html       The whole site: HTML, CSS and JavaScript in one file
+logo.png         Seal of the Municipality of Mabini (used with permission)
 data/seed.json   Starter content (sample entries), grouped by collection
 ```
 

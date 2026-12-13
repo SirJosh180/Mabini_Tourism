@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visit Mabini, Batangas</title>
 <meta name="claude:search" content="A tourism website for Mabini, Batangas and the Anilao dive coast, with sections for destinations, resorts, hotels, activities and announcements. Visitors browse and search listings; editors manage every listing and post news through a built-in admin panel (CMS) with image uploads. Ocean-blue design with an illustrated coastal hero scene, like a municipal tourism portal.">
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -32,13 +33,13 @@ a{color:var(--blue)}
 <style>
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
 .nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 18px Archivo,sans-serif;flex:none}
+.logo img{border-radius:50%;flex:none;display:block}.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 18px Archivo,sans-serif;flex:none}
 .links{display:flex;gap:4px;margin-left:auto}.links a{color:#dbe9fa;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;flex:none;white-space:nowrap}
 .links a:hover,.links a[aria-current]{background:rgba(255,255,255,.12);color:#fff}
 @media(max-width:860px){.nav .wrap{flex-wrap:wrap;gap:4px}.links{margin-left:0;width:100%}}
 </style>
 <nav class="nav"><div class="wrap">
-  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#1468c4"/><path d="M4 17c4-3 7 3 11 0s7 3 11 0v7a11 11 0 0 1-22 0z" fill="#7cc2ff"/><path d="M8 15l5-7 3 4 2-2 4 5z" fill="#fff"/></svg>Visit Mabini</a>
+  <a class="logo" href="#top"><img src="logo.png" width="40" height="40" alt="Seal of the Municipality of Mabini, Batangas">Visit Mabini</a>
   <div class="links scroll"><a href="#destinations">Destinations</a><a href="#resorts">Resorts</a><a href="#hotels">Hotels</a><a href="#activities">Activities</a><a href="#news">Announcements</a><a href="#admin" id="adminLink">Admin</a></div>
 </div></nav>
 
@@ -47,6 +48,7 @@ a{color:var(--blue)}
 .hero{position:relative;min-height:clamp(540px,80vh,740px);background:#0b3d6e;color:#fff;overflow:hidden}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,88px) max(5vw,16px) 0}
+.seal{width:clamp(72px,9vw,104px);height:auto;display:block;margin-bottom:18px;border-radius:50%;box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .hero h1{font-size:clamp(40px,6.4vw,76px);max-width:12ch}
 .hero p{font-size:18px;max-width:44ch;color:#d6e8fb;margin:16px 0 24px}
 .find{display:flex;gap:8px;max-width:520px;background:#fff;border-radius:999px;padding:6px}
@@ -83,6 +85,7 @@ a{color:var(--blue)}
     <g fill="#7b5cff" opacity=".85"><path d="M1060 590c0-30 40-30 40 0z"/></g>
   </svg>
   <div class="in">
+    <img class="seal" src="logo.png" width="104" height="104" alt="Seal of the Municipality of Mabini, Batangas">
     <h1>Mabini, Batangas: the coast of Anilao</h1>
     <p>Reefs, ridges and quiet bays two to three hours south of Manila. Find where to dive, stay, hike and eat, and what's happening in town.</p>
     <form class="find" id="findForm" role="search"><input id="q" type="search" placeholder="Search resorts, dive sites, activities…" aria-label="Search"><button class="btn pri" type="submit">Search</button></form>
@@ -125,7 +128,7 @@ a{color:var(--blue)}
 <style>
 .plan{background:var(--deep);color:#e4eefa}.plan h2{color:#fff}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
 .cols h3{color:#fff;margin-bottom:8px}.cols p{margin:0;color:#bcd3ee}
-footer{background:#041326;color:#9db4cf;padding:28px max(5vw,16px);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{background:#041326;color:#9db4cf;padding:28px max(5vw,16px);font-size:14px}footer .brand{display:flex;align-items:center;gap:12px}footer .brand img{border-radius:50%;flex:none}footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <section class="band plan" id="plan"><div class="wrap">
   <h2>Getting to Mabini</h2>
@@ -166,7 +169,7 @@ form.ed{background:var(--card);border:1px solid var(--line);border-radius:16px;p
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>Visit Mabini · Municipality of Mabini, Batangas tourism portal</span><span>Content managed in the site's Admin panel</span></div></footer>
+<footer><div class="wrap"><span class="brand"><img src="logo.png" width="44" height="44" alt="">Visit Mabini · Municipality of Mabini, Batangas tourism portal</span><span>Content managed in the site's Admin panel</span></div></footer>
 
 <script>
 {
