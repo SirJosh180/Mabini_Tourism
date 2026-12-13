@@ -96,6 +96,7 @@ a{color:var(--blue)}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(56p
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.chips span{font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
 .price{font-weight:600;font-size:15.5px;white-space:nowrap}.price small{font-weight:400;color:var(--mut);font-size:13.5px}.tel{display:inline-flex;align-items:center;gap:6px;color:var(--mut);white-space:nowrap}
+.ext{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.ext a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;transition:border-color .2s,color .2s}.ext a:hover{border-color:var(--blue);color:var(--blue)}.ext svg{color:var(--blue)}
 .alt{background:var(--soft)}
 .empty{padding:36px;border:1px dashed var(--line);border-radius:20px;color:var(--mut);text-align:center;grid-column:1/-1}
 .note{margin:28px 0 0}
@@ -161,11 +162,15 @@ let state=M.fresh(),live={};
 const $=s=>document.querySelector(s);
 const sorted=k=>sortList(k,state[k]);
 const PIN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const GLOBE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+const PEOPLE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>';
 const TEL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
 function cardHTML(it,k,big){
  const t=tagsOf(it).slice(0,big?4:3),type=COLS[k].one[0].toUpperCase()+COLS[k].one.slice(1);
  const foot=it.price||it.contact||it.dur?`<div class="foot"><span class="price">${esc(it.price)}${it.dur?` <small>· ${esc(it.dur)}</small>`:''}</span>${it.contact?`<span class="tel">${TEL}${esc(it.contact)}</span>`:''}</div>`:'';
- return `<article class="card${big?' big':''}${big===2?' full':''}"><div class="cover">${cover(it,k)}<span class="tag">${esc(type)}</span>${it.featured?'<span class="feat">Featured</span>':''}</div><div class="body">${it.place?`<span class="place">${PIN}${esc(it.place)}</span>`:''}<h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${t.length?`<div class="chips">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${foot}</div></article>`;
+ const fb=M.safeUrl(it.fb)&&M.isFb(it.fb)?it.fb:'',web=M.safeUrl(it.web);
+ const ext=fb||web?`<div class="ext">${fb?`<a href="${esc(fb)}" target="_blank" rel="noopener noreferrer">${PEOPLE}Facebook page</a>`:''}${web?`<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${GLOBE}Website</a>`:''}</div>`:'';
+ return `<article class="card${big?' big':''}${big===2?' full':''}"><div class="cover">${cover(it,k)}<span class="tag">${esc(type)}</span>${it.featured?'<span class="feat">Featured</span>':''}</div><div class="body">${it.place?`<span class="place">${PIN}${esc(it.place)}</span>`:''}<h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${t.length?`<div class="chips">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${ext}${foot}</div></article>`;
 }
 function annHTML(it){
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(it.date||'');const d=m?new Date(+m[1],m[2]-1,+m[3]):null;

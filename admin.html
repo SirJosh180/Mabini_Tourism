@@ -100,6 +100,7 @@ form.ed{flex:1;overflow-y:auto;padding:22px 24px;display:grid;gap:16px;align-con
 .ed input,.ed select,.ed textarea{font:16px Inter,sans-serif;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 .ed textarea{min-height:140px;resize:vertical}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
 .chk{display:flex!important;grid-template-columns:none;gap:10px;align-items:center;font-weight:400!important}.chk input{width:20px!important;min-height:20px!important;height:20px;accent-color:var(--blue)}
+.lk{border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin:0;display:grid;gap:12px}.lk legend{font-weight:600;font-size:13.5px;padding:0 6px}.lk p{margin:-4px 0 0;font-size:13px;color:var(--mut)}
 .prev{aspect-ratio:4/3;max-width:300px;border-radius:14px;overflow:hidden;position:relative;background:var(--soft)}.prev svg,.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .df{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 24px;border-top:1px solid var(--line)}.df .st{font-size:13.5px;color:var(--mut);margin-left:auto}.df .st.err{color:#d23a1d}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:90vw}.toast.on{opacity:1;transform:translate(-50%,0)}.toast.err{background:#a8321a}
@@ -159,7 +160,7 @@ function renderDash(){
 function renderTable(){
  const q=$('#filter').value.trim().toLowerCase(),k=view,ann=k==='announcements';
  const list=sortList(k,state[k]).filter(it=>!q||[it.title,it.place,it.body,tagsOf(it).join(' ')].join(' ').toLowerCase().includes(q));
- $('#view').innerHTML=`<div class="panel">${list.length?`<table><thead><tr><th>${ann?'Headline':'Name'}</th><th>Status</th><th>${ann?'Date':'Updated'}</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead><tbody>${list.map(it=>`<tr data-k="${k}" data-id="${esc(it.id)}"><td><div class="nm"><span class="th">${thumb(it,k)}</span><div><b>${esc(it.title)}</b><span>${esc(ann?(it.place||''):it.place)}${!ann&&it.price?' · '+esc(it.price):''}</span></div></div></td><td class="st">${it.featured?`<span class="chip f">${ann?'Pinned':'Featured'}</span> `:''}${it.sample?'<span class="chip s">Sample</span>':''}${!it.featured&&!it.sample?'<span class="chip">Published</span>':''}</td><td class="when wh">${ann?fmtDate(it.date):when(it.updated)}</td><td class="act"><button class="btn sm" type="button" data-edit="${esc(it.id)}">Edit</button><button class="btn sm danger${armed===it.id?' armed':''}" type="button" data-del="${esc(it.id)}">${armed===it.id?'Confirm delete':'Delete'}</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${q?'Nothing matches that filter.':`No ${esc(COLS[k].label.toLowerCase())} yet. Use “+ New” to add one.`}</div>`}</div>`;
+ $('#view').innerHTML=`<div class="panel">${list.length?`<table><thead><tr><th>${ann?'Headline':'Name'}</th><th>Status</th><th>${ann?'Date':'Updated'}</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead><tbody>${list.map(it=>`<tr data-k="${k}" data-id="${esc(it.id)}"><td><div class="nm"><span class="th">${thumb(it,k)}</span><div><b>${esc(it.title)}</b><span>${esc(ann?(it.place||''):it.place)}${!ann&&it.price?' · '+esc(it.price):''}${it.fb?' · Facebook':''}${it.web?' · Website':''}</span></div></div></td><td class="st">${it.featured?`<span class="chip f">${ann?'Pinned':'Featured'}</span> `:''}${it.sample?'<span class="chip s">Sample</span>':''}${!it.featured&&!it.sample?'<span class="chip">Published</span>':''}</td><td class="when wh">${ann?fmtDate(it.date):when(it.updated)}</td><td class="act"><button class="btn sm" type="button" data-edit="${esc(it.id)}">Edit</button><button class="btn sm danger${armed===it.id?' armed':''}" type="button" data-del="${esc(it.id)}">${armed===it.id?'Confirm delete':'Delete'}</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${q?'Nothing matches that filter.':`No ${esc(COLS[k].label.toLowerCase())} yet. Use “+ New” to add one.`}</div>`}</div>`;
 }
 
 function openEditor(k,id){
@@ -172,9 +173,9 @@ function openEditor(k,id){
 function closeEditor(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');editing=null}
 function renderForm(it){
  const c=COLS[editK],val=k=>k==='tags'?tagsOf(it).join(', '):(it[k]??'');
- const field=([k,l,t])=>t==='area'?`<label>${l}<textarea name="${k}">${esc(val(k))}</textarea></label>`:`<label>${l}<input name="${k}" type="${t||'text'}" value="${esc(val(k))}"${k==='title'?' required':''}></label>`;
- const short=c.f.filter(x=>x[2]!=='area'&&x[0]!=='title'),long=c.f.filter(x=>x[2]==='area');
- $('#ed').innerHTML=`${field(c.f[0])}<div class="two">${short.map(field).join('')}</div>${long.map(field).join('')}
+ const field=([k,l,t])=>t==='url'?`<label>${l}<input name="${k}" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="${k==='fb'?'https://www.facebook.com/yourpage':'https://www.example.com'}" value="${esc(val(k))}"></label>`:t==='area'?`<label>${l}<textarea name="${k}">${esc(val(k))}</textarea></label>`:`<label>${l}<input name="${k}" type="${t||'text'}" value="${esc(val(k))}"${k==='title'?' required':''}></label>`;
+ const short=c.f.filter(x=>x[2]!=='area'&&x[2]!=='url'&&x[0]!=='title'),links=c.f.filter(x=>x[2]==='url'),long=c.f.filter(x=>x[2]==='area');
+ $('#ed').innerHTML=`${field(c.f[0])}<div class="two">${short.map(field).join('')}</div>${links.length?`<fieldset class="lk"><legend>Online links</legend><p>Shown as buttons on the public listing. Leave blank to hide.</p>${links.map(field).join('')}</fieldset>`:''}${long.map(field).join('')}
  ${editK!=='announcements'?`<div class="two"><label>Cover illustration<select name="art">${['reef','beach','pool','room','boat','mountain','church'].map(a=>`<option${(it.art||c.art)===a?' selected':''}>${a}</option>`).join('')}</select></label><label>Photo (optional)<input type="file" accept="image/*" id="img"></label></div><div class="prev" id="prev"></div><div id="rmWrap"></div>`:''}
  <label class="chk"><input type="checkbox" name="featured"${it.featured?' checked':''}>${editK==='announcements'?'Pin to the top of announcements':'Feature this listing'}</label>
  ${it.sample?'<p class="chip s" style="justify-self:start">Sample content: saving replaces the sample flag</p>':''}`;
@@ -192,6 +193,8 @@ async function save(e){
  for(const[key]of COLS[k].f)d[key]=String(f.get(key)||'').trim();
  if(!d.title){status('Please enter a name.',true);return}
  if(d.tags!==undefined)d.tags=d.tags.split(',').map(s=>s.trim()).filter(Boolean);
+ for(const key of ['fb','web'])if(d[key]!==undefined){d[key]=M.normUrl(d[key]);if(d[key]&&!M.safeUrl(d[key])){status(`Please check the ${key==='fb'?'Facebook':'website'} link.`,true);return}}
+ if(d.fb&&!M.isFb(d.fb)){status('The Facebook link should be a facebook.com address.',true);return}
  if(k!=='announcements'){d.art=f.get('art');d.img=draftImg||''}
  d.featured=!!f.get('featured');d.updated=Date.now();
  const id=editing||(d.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40).replace(/^-|-$/g,'')||'item')+'-'+Date.now().toString(36);

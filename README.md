@@ -57,6 +57,8 @@ There are five collections: `destinations`, `resorts`, `hotels`, `activities` an
 | `body` | Description |
 | `price` | Rate or starting price (resorts, hotels, activities) |
 | `contact` | Phone or email (resorts, hotels) |
+| `fb` | Facebook page link (resorts, hotels); shown as a button on the card |
+| `web` | Website link (resorts, hotels); shown as a button on the card |
 | `dur` | Duration (activities) |
 | `date` | `YYYY-MM-DD` (announcements) |
 | `tags` | Array of highlights or amenities |

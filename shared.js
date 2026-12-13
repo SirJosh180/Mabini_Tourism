@@ -2,8 +2,8 @@
 (function(){
 const COLS={
  destinations:{label:'Destinations',one:'destination',art:'reef',f:[['title','Name'],['place','Barangay / area'],['tags','Highlights (comma separated)'],['body','Description','area']]},
- resorts:{label:'Resorts',one:'resort',art:'beach',f:[['title','Resort name'],['place','Location'],['price','Rate (e.g. ₱4,500 / night)'],['contact','Contact (phone or email)'],['tags','Amenities (comma separated)'],['body','Description','area']]},
- hotels:{label:'Hotels',one:'hotel',art:'room',f:[['title','Hotel name'],['place','Location'],['price','Rate'],['contact','Contact'],['tags','Amenities (comma separated)'],['body','Description','area']]},
+ resorts:{label:'Resorts',one:'resort',art:'beach',f:[['title','Resort name'],['place','Location'],['price','Rate (e.g. ₱4,500 / night)'],['contact','Contact (phone or email)'],['tags','Amenities (comma separated)'],['fb','Facebook page link','url'],['web','Website link','url'],['body','Description','area']]},
+ hotels:{label:'Hotels',one:'hotel',art:'room',f:[['title','Hotel name'],['place','Location'],['price','Rate'],['contact','Contact'],['tags','Amenities (comma separated)'],['fb','Facebook page link','url'],['web','Website link','url'],['body','Description','area']]},
  activities:{label:'Activities',one:'activity',art:'boat',f:[['title','Activity'],['place','Where'],['price','Starting price'],['dur','Duration'],['tags','Good for (comma separated)'],['body','Description','area']]},
  announcements:{label:'Announcements',one:'announcement',art:'',f:[['title','Headline'],['date','Date','date'],['place','Category (Advisory, Event, Notice)'],['body','Details','area']]}
 };
@@ -52,6 +52,10 @@ function art(kind,n){
 }
 function cover(it,kind){return okId(it.img)?`<img src="/_blob/${esc(it.img)}" alt="" loading="lazy">`:art(it.art||COLS[kind].art,h(it.title))}
 const tagsOf=it=>Array.isArray(it.tags)?it.tags:String(it.tags||'').split(',').map(s=>s.trim()).filter(Boolean);
+/* Links: normUrl tidies what an editor typed; safeUrl returns a link only if it is a plain https address. */
+const normUrl=u=>{u=String(u||'').trim();if(!u)return'';if(/^http:\/\//i.test(u))u='https://'+u.slice(7);else if(!/^https:\/\//i.test(u))u='https://'+u.replace(/^\/+/,'');return u};
+const safeUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>`]+\.[^\s"'<>`]+$/i.test(u)?u:'';
+const isFb=u=>/^https:\/\/((www|m|web)\.)?(facebook\.com|fb\.com|fb\.me)(\/|$)/i.test(u);
 const sortList=(k,list)=>[...list].sort((a,b)=>k==='announcements'?(!!b.featured-!!a.featured)||String(b.date).localeCompare(String(a.date)):(!!b.featured-!!a.featured)||String(a.title).localeCompare(String(b.title)));
 const fmtDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return esc(d);const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})};
 /* Live data: subscribes to every collection; calls onChange(k) as each arrives. Resolves to the db namespace, or null when unavailable. */
@@ -69,5 +73,5 @@ function connect(state,live,onChange){
  }).catch(()=>null);
 }
 const useAssets=()=>window.claude&&claude.use?claude.use('assets').catch(()=>null):Promise.resolve(null);
-window.M={COLS,SAMPLE,KEYS,esc,h,okId,art,cover,tagsOf,sortList,fmtDate,connect,useAssets,fresh:()=>{const o=JSON.parse(JSON.stringify(SAMPLE));for(const k in o)o[k].forEach(x=>x.sample=true);return o}};
+window.M={COLS,SAMPLE,KEYS,normUrl,safeUrl,isFb,esc,h,okId,art,cover,tagsOf,sortList,fmtDate,connect,useAssets,fresh:()=>{const o=JSON.parse(JSON.stringify(SAMPLE));for(const k in o)o[k].forEach(x=>x.sample=true);return o}};
 })();
