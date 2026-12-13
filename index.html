@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visit Mabini, Batangas</title>
+<meta name="claude:search" content="A tourism website for Mabini, Batangas and the Anilao dive coast, with sections for destinations, resorts, hotels, activities and announcements. Visitors browse and search listings; editors manage every listing and post news through a built-in admin panel (CMS) with image uploads. Ocean-blue design with an illustrated coastal hero scene, like a municipal tourism portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, welcoming municipal tourism portal; sunlit, unhurried, confident
+   IDEA: a dive-boat's chart of the Anilao coast: what lies above and below the waterline
+   PICTURE: layered coastal scene: Gulugod Baboy ridge, a bangka on the bay, reef and fish below
+   COLOUR and TYPE: deep sea #0a3561, Anilao blue #1468c4, coral #ff6a3d accent; Archivo + Inter
+   LAYOUT: full-bleed scene hero, news strip, card grids per section, CMS behind #admin */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061627);--ink:light-dark(#0b2340,#e4eefa);--mut:light-dark(#4a6280,#9db4cf);--blue:light-dark(#1468c4,#5aa8ff);--deep:#0a3561;--sea:light-dark(#e9f3fd,#0b2440);--card:light-dark(#ffffff,#0d2238);--line:light-dark(#d3e2f2,#1d3a5c);--coral:#ff6a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;line-height:1.2}
+a{color:var(--blue)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}.small{font-size:13px;color:var(--mut)}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 18px Archivo,sans-serif;flex:none}
+.links{display:flex;gap:4px;margin-left:auto}.links a{color:#dbe9fa;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;flex:none;white-space:nowrap}
+.links a:hover,.links a[aria-current]{background:rgba(255,255,255,.12);color:#fff}
+@media(max-width:860px){.nav .wrap{flex-wrap:wrap;gap:4px}.links{margin-left:0;width:100%}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#1468c4"/><path d="M4 17c4-3 7 3 11 0s7 3 11 0v7a11 11 0 0 1-22 0z" fill="#7cc2ff"/><path d="M8 15l5-7 3 4 2-2 4 5z" fill="#fff"/></svg>Visit Mabini</a>
+  <div class="links scroll"><a href="#destinations">Destinations</a><a href="#resorts">Resorts</a><a href="#hotels">Hotels</a><a href="#activities">Activities</a><a href="#news">Announcements</a><a href="#admin" id="adminLink">Admin</a></div>
+</div></nav>
+
+<main id="site">
+<style>
+.hero{position:relative;min-height:clamp(540px,80vh,740px);background:#0b3d6e;color:#fff;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,88px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:12ch}
+.hero p{font-size:18px;max-width:44ch;color:#d6e8fb;margin:16px 0 24px}
+.find{display:flex;gap:8px;max-width:520px;background:#fff;border-radius:999px;padding:6px}
+.find input{flex:1;border:0;background:transparent;font:16px Inter,sans-serif;padding:0 14px;color:#0b2340;min-height:44px}
+.fish{animation:swim 14s linear infinite}@keyframes swim{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+</style>
+<header class="hero" id="top">
+  <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3561"/><stop offset=".55" stop-color="#1b6bb8"/><stop offset="1" stop-color="#7fc0f0"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f86d6"/><stop offset=".35" stop-color="#0f5ea8"/><stop offset="1" stop-color="#062a52"/></linearGradient>
+      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <g id="f"><path d="M0 0c8-7 20-7 26 0-6 7-18 7-26 0zM26 0l8-6v12z"/><circle cx="6" cy="-1" r="1.4" fill="#062a52"/></g>
+    </defs>
+    <rect width="1200" height="400" fill="url(#sky)"/>
+    <circle cx="1010" cy="120" r="46" fill="#ffd68a" opacity=".9"/><circle cx="1010" cy="120" r="80" fill="#ffd68a" opacity=".12"/>
+    <path d="M520 330 640 250 700 268 760 210 820 236 880 190 960 240 1040 228 1200 300V340H520z" fill="#0f4f8a"/>
+    <path d="M600 340 700 286 760 300 830 262 900 290 980 270 1080 300 1200 290V345H600z" fill="#0b3f70"/>
+    <path d="M0 330 120 312 230 322 330 314V340H0z" fill="#1a5d98" opacity=".7"/>
+    <rect y="338" width="1200" height="282" fill="url(#sea)"/>
+    <path d="M0 338h1200" stroke="#bfe3ff" stroke-width="2" opacity=".7"/>
+    <g opacity=".9"><path d="M140 338l40 282h60l-60-282zM420 338l20 282h80l-60-282zM820 338l-10 282h70l-20-282z" fill="url(#ray)"/></g>
+    <g transform="translate(300 326)">
+      <path d="M-20 4h300" stroke="#e8f3ff" stroke-width="3"/><path d="M-30 4l20 -14M290 4l-20-14" stroke="#e8f3ff" stroke-width="3"/>
+      <path d="M0 0h260l-22 18H24z" fill="#ffffff"/><path d="M6 6h248" stroke="#ff6a3d" stroke-width="5"/>
+      <rect x="90" y="-26" width="80" height="26" rx="3" fill="#dbeeff"/><rect x="84" y="-32" width="92" height="7" rx="2" fill="#1468c4"/>
+    </g>
+    <g fill="#ffb199" class="fish"><use href="#f" x="700" y="420"/><use href="#f" x="740" y="436"/><use href="#f" x="720" y="452"/><use href="#f" x="770" y="414"/><use href="#f" x="790" y="446"/></g>
+    <g fill="#9fd8ff" class="fish" style="animation-duration:20s"><use href="#f" x="200" y="470" transform="scale(.8)"/><use href="#f" x="240" y="486" transform="scale(.8)"/><use href="#f" x="1100" y="560" transform="scale(.8)"/></g>
+    <path d="M0 620V560c60-20 90 10 150-6s80-40 140-20 100 10 160-4 90 20 150 10 120-36 200-14 120 10 190-6 140 20 210 10V620z" fill="#04203f"/>
+    <g fill="#ff7d57"><path d="M180 560c-6-30 8-54 4-70m4 70c10-24 26-34 30-52" stroke="#ff7d57" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="184" cy="488" r="8"/><circle cx="218" cy="506" r="8"/></g>
+    <g fill="#ffd166"><ellipse cx="560" cy="566" rx="40" ry="20"/><ellipse cx="548" cy="560" rx="10" ry="6" fill="#ffe7a3"/></g>
+    <g stroke="#3fd0c9" stroke-width="6" fill="none" stroke-linecap="round"><path d="M930 580c-4-30 6-48-6-74M950 580c6-26 22-36 18-62M970 584c-2-20 16-28 10-48"/></g>
+    <g fill="#7b5cff" opacity=".85"><path d="M1060 590c0-30 40-30 40 0z"/></g>
+  </svg>
+  <div class="in">
+    <h1>Mabini, Batangas: the coast of Anilao</h1>
+    <p>Reefs, ridges and quiet bays two to three hours south of Manila. Find where to dive, stay, hike and eat, and what's happening in town.</p>
+    <form class="find" id="findForm" role="search"><input id="q" type="search" placeholder="Search resorts, dive sites, activities…" aria-label="Search"><button class="btn pri" type="submit">Search</button></form>
+  </div>
+</header>
+
+<style>
+.strip{background:var(--deep);color:#fff}.strip .wrap{display:flex;gap:16px;align-items:center;padding:14px max(5vw,16px);max-width:none}
+.strip b{flex:none;background:var(--coral);padding:4px 10px;border-radius:999px;font-size:13px}.strip a{color:#fff;text-decoration:none}
+.results{display:none}.results.on{display:block}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}.sec-head p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(10,53,97,.06),0 10px 30px -18px rgba(10,53,97,.35)}
+.cover{aspect-ratio:5/3;background:var(--sea);position:relative}.cover svg,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:12px;top:12px;background:rgba(6,22,39,.75);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.body p{margin:0;color:var(--mut)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px;font-size:14px}
+.price{font-weight:600;color:var(--ink);white-space:nowrap}.place{color:var(--blue);font-weight:600;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;background:var(--sea);border-radius:999px;padding:2px 10px}
+.alt{background:var(--sea)}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--mut);text-align:center}
+</style>
+<div class="strip"><div class="wrap scroll" id="strip"><b>Latest</b><span class="small" style="color:#cfe2f8">Loading announcements…</span></div></div>
+
+<section class="band results" id="results"><div class="wrap"><div class="sec-head"><div><h2 id="rTitle">Search results</h2></div><button class="btn" id="clearQ" type="button">Clear search</button></div><div class="grid" id="rGrid"></div></div></section>
+
+<section class="band" id="destinations"><div class="wrap"><div class="sec-head"><div><h2>Destinations</h2><p>Marine sanctuaries, muck-diving bays and the ridge above it all. Most dive sites sit along the Anilao peninsula's western shore.</p></div></div><div class="grid" id="g-destinations"></div></div></section>
+<section class="band alt" id="resorts"><div class="wrap"><div class="sec-head"><div><h2>Resorts</h2><p>Beach and dive resorts along the coast, many with house reefs and boat dives included.</p></div></div><div class="grid" id="g-resorts"></div><p class="small sample-note">Listings shown are sample entries; replace them in Admin.</p></div></section>
+<section class="band" id="hotels"><div class="wrap"><div class="sec-head"><div><h2>Hotels and inns</h2><p>Rooms in the Poblacion and up the hills, for travellers who want town access and lower rates.</p></div></div><div class="grid" id="g-hotels"></div><p class="small sample-note">Listings shown are sample entries; replace them in Admin.</p></div></section>
+<section class="band alt" id="activities"><div class="wrap"><div class="sec-head"><div><h2>Things to do</h2><p>From first-time snorkels to dawn hikes. Prices are typical starting rates; confirm with the operator.</p></div></div><div class="grid" id="g-activities"></div></div></section>
+
+<style>
+.news{display:grid;gap:14px}.ann{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.ann time{font:800 15px Archivo,sans-serif;color:var(--blue)}.ann .k{display:inline-block;font-size:13px;background:var(--sea);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.ann.pin{border-color:var(--coral);box-shadow:inset 4px 0 0 var(--coral)}.ann p{margin:6px 0 0;color:var(--mut)}
+@media(max-width:600px){.ann{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band" id="news"><div class="wrap"><div class="sec-head"><div><h2>Announcements</h2><p>Advisories, events and notices from the municipality and local operators.</p></div></div><div class="news" id="g-announcements"></div><p class="small sample-note">Announcements shown are samples; post real ones in Admin.</p></div></section>
+
+<style>
+.plan{background:var(--deep);color:#e4eefa}.plan h2{color:#fff}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
+.cols h3{color:#fff;margin-bottom:8px}.cols p{margin:0;color:#bcd3ee}
+footer{background:#041326;color:#9db4cf;padding:28px max(5vw,16px);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band plan" id="plan"><div class="wrap">
+  <h2>Getting to Mabini</h2>
+  <div class="cols">
+    <div><h3>By car</h3><p>From Metro Manila take SLEX and the STAR Tollway toward Batangas City, then the coastal road through Bauan to Mabini. Plan on 2.5 to 3.5 hours depending on traffic.</p></div>
+    <div><h3>By bus and jeepney</h3><p>Ride a bus to the Batangas City Grand Terminal, then a jeepney or van bound for Mabini or Anilao. Tricycles cover the last stretch to most resorts.</p></div>
+    <div><h3>Before you dive</h3><p>Marine sanctuaries collect environmental and diving fees, usually through your resort or dive centre. Bring your certification card and reef-safe sunscreen.</p></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+#cms{display:none}#cms.on{display:block}body.admin #site{display:none}
+.tabs{display:flex;gap:6px;margin:20px 0}.tabs button{flex:none}.tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.row{display:flex;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row .th{width:64px;height:44px;border-radius:8px;overflow:hidden;position:relative;flex:none;background:var(--sea)}.row .th svg,.row .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row .t{flex:1}.row .t b{display:block}.row .t span{font-size:13px;color:var(--mut)}
+.row .act{display:flex;gap:6px;flex:none}.row .act .btn{min-height:40px;padding:0 12px;font-size:14px}
+.row.sel{background:var(--sea)}
+form.ed{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.ed label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.ed input,.ed select,.ed textarea{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.ed textarea{min-height:120px;resize:vertical}.ed .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.ed .chk{display:flex;gap:10px;align-items:center;font-weight:500}.ed .chk input{min-height:auto;width:20px;height:20px}
+.prev{aspect-ratio:5/3;max-width:260px;border-radius:12px;overflow:hidden;position:relative;background:var(--sea)}.prev svg,.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.status{min-height:22px;font-size:14px;color:var(--mut)}.status.err{color:#d93b1a}
+.danger{color:#c0391b}
+</style>
+<section class="band" id="cms"><div class="wrap">
+  <div class="sec-head"><div><h2>Content manager</h2><p>Add, edit and remove what visitors see. Changes publish to the live site as soon as you save. Only the site's editors can save.</p></div><a class="btn" href="#top">View site</a></div>
+  <div class="tabs scroll" role="tablist" id="tabs"></div>
+  <div class="split">
+    <div><div class="sec-head" style="margin-bottom:12px"><b id="listTitle"></b><button class="btn pri" id="newBtn" type="button">+ New</button></div><div class="list" id="list"></div></div>
+    <form class="ed" id="ed" autocomplete="off"></form>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Visit Mabini · Municipality of Mabini, Batangas tourism portal</span><span>Content managed in the site's Admin panel</span></div></footer>
+
+<script>
+{
+const COLS={
+ destinations:{label:'Destinations',one:'destination',art:'reef',f:[['title','Name'],['place','Barangay / area'],['tags','Highlights (comma separated)'],['body','Description','area']]},
+ resorts:{label:'Resorts',one:'resort',art:'beach',f:[['title','Resort name'],['place','Location'],['price','Rate (e.g. ₱4,500 / night)'],['contact','Contact (phone or email)'],['tags','Amenities (comma separated)'],['body','Description','area']]},
+ hotels:{label:'Hotels',one:'hotel',art:'room',f:[['title','Hotel name'],['place','Location'],['price','Rate'],['contact','Contact'],['tags','Amenities (comma separated)'],['body','Description','area']]},
+ activities:{label:'Activities',one:'activity',art:'boat',f:[['title','Activity'],['place','Where'],['price','Starting price'],['dur','Duration'],['tags','Good for (comma separated)'],['body','Description','area']]},
+ announcements:{label:'Announcements',one:'announcement',art:'',f:[['title','Headline'],['date','Date','date'],['place','Category (Advisory, Event, Notice)'],['body','Details','area']]}
+};
+const SAMPLE={
+ destinations:[
+  {id:'twin-rocks',title:'Twin Rocks Marine Sanctuary',place:'San Teodoro',tags:['Reef','Snorkel','Schooling jacks'],body:'A protected reef with a small sunken boat, giant clams and a resident school of jacks. Shallow enough for snorkellers near the rocks.',art:'reef',featured:true},
+  {id:'cathedral-rock',title:'Cathedral Rock',place:'San Teodoro',tags:['Sanctuary','Underwater cross','All levels'],body:'Twin pinnacles in a marine sanctuary, known for the cross set on the reef and dense soft coral and fish life.',art:'reef'},
+  {id:'secret-bay',title:'Secret Bay',place:'Anilao',tags:['Muck diving','Macro','Frogfish'],body:'Black-sand slopes famous with photographers for frogfish, mimic octopus and rare critters at night.',art:'reef'},
+  {id:'gulugod-baboy',title:'Mt. Gulugod Baboy',place:'Malimatoc',tags:['Hike','Sunrise','Views'],body:'A grassy ridge above town with wide views over Balayan Bay, Batangas Bay and Maricaban Island. An easy-to-moderate climb.',art:'mountain',featured:true},
+  {id:'mainit-point',title:'Mainit Point',place:'Mainit',tags:['Advanced','Currents','Big fish'],body:'Warm volcanic vents and strong currents bring tuna, trevally and reef sharks. For experienced divers with a guide.',art:'reef'},
+  {id:'mabini-church',title:'St. Francis of Paola Parish',place:'Poblacion',tags:['Heritage','Town centre'],body:'The town church at the heart of the Poblacion, a short stop for visitors exploring the market and plaza.',art:'church'}],
+ resorts:[
+  {id:'coral-cove',title:'Coral Cove Dive Resort',place:'Anilao',price:'₱4,800 / night',contact:'0917 000 0001',tags:['House reef','Dive shop','Pool'],body:'Seafront rooms over a house reef, with daily boat dives to the sanctuaries.',art:'beach',featured:true},
+  {id:'balayan-villas',title:'Balayan Bay Villas',place:'Bagalangit',price:'₱6,200 / night',contact:'0917 000 0002',tags:['Infinity pool','Sunset deck'],body:'Hillside villas with a cliff pool facing the bay; quiet and good for families.',art:'pool'},
+  {id:'mapalad',title:'Mapalad Beach Resort',place:'San Jose',price:'₱2,900 / night',contact:'0917 000 0003',tags:['Day tour','Kayaks','Cottages'],body:'Simple cottages and a pebble beach, popular for day tours and barkada trips.',art:'beach'}],
+ hotels:[
+  {id:'bayview-inn',title:'Poblacion Bayview Inn',place:'Poblacion',price:'₱1,800 / night',contact:'0917 000 0011',tags:['Wi-Fi','Near market'],body:'Clean, air-conditioned rooms a short walk from the town plaza.',art:'room'},
+  {id:'ridge-hotel',title:'Anilao Ridge Hotel',place:'Malimatoc',price:'₱3,200 / night',contact:'0917 000 0012',tags:['Restaurant','Trailhead shuttle'],body:'Close to the Gulugod Baboy trail with early breakfast for hikers.',art:'room'},
+  {id:'seabreeze',title:'Sea Breeze Pension House',place:'Anilao',price:'₱1,200 / night',contact:'0917 000 0013',tags:['Budget','Dive gear rinse'],body:'Budget rooms for divers on a shoestring, near the main jump-off.',art:'room'}],
+ activities:[
+  {id:'scuba',title:'Scuba diving',place:'Anilao dive sites',price:'from ₱1,500 / dive',dur:'Half day',tags:['Certified divers','Courses'],body:'Boat dives to sanctuaries and muck sites. Resorts offer intro dives and certification courses.',art:'reef',featured:true},
+  {id:'snorkel',title:'Snorkelling trip',place:'Twin Rocks',price:'from ₱800',dur:'2–3 hours',tags:['Families','Beginners'],body:'Bangka trip to shallow reefs with gear rental and a guide.',art:'boat'},
+  {id:'hike',title:'Gulugod Baboy sunrise hike',place:'Malimatoc',price:'from ₱300',dur:'3–4 hours',tags:['Hikers','Photographers'],body:'Pre-dawn climb with a local guide to catch the sunrise over the bays.',art:'mountain'},
+  {id:'island-hop',title:'Island hopping',place:'Balayan Bay',price:'from ₱3,500 / boat',dur:'Full day',tags:['Groups','Beach'],body:'Hire a bangka to visit beaches and coves around the peninsula and nearby islands.',art:'boat'},
+  {id:'freedive',title:'Freediving lessons',place:'Anilao',price:'from ₱3,000',dur:'1 day',tags:['Beginners','Ocean lovers'],body:'Breath-hold training in calm bays with certified instructors.',art:'reef'},
+  {id:'macro',title:'Underwater macro photography',place:'Secret Bay',price:'from ₱2,000',dur:'Night dive',tags:['Photographers'],body:'Guided muck dives with spotters who know where the critters hide.',art:'reef'}],
+ announcements:[
+  {id:'a1',title:'Coastal clean-up this Saturday',date:'2026-12-12',place:'Event',body:'Volunteers meet at the municipal pier at 6:00 AM. Gloves and sacks provided.',featured:true},
+  {id:'a2',title:'Holiday traffic advisory on the coastal road',date:'2026-12-08',place:'Advisory',body:'Expect heavier traffic through the Poblacion on weekends this December. Plan extra travel time.'},
+  {id:'a3',title:'Sanctuary fees collected through resorts',date:'2026-11-28',place:'Notice',body:'Divers and snorkellers pay sanctuary fees at their resort or dive centre before boarding.'}]
+};
+const KEYS=Object.keys(COLS);
+let state=JSON.parse(JSON.stringify(SAMPLE)),db=null,assets=null,live={},tab='destinations',editing=null,draftImg='',armed=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h=s=>{let n=0;for(const c of String(s))n=(n*31+c.charCodeAt(0))|0;return Math.abs(n)};
+const okId=s=>typeof s==='string'&&/^[\w-]{4,120}$/.test(s);
+
+function art(kind,n){
+ const hue=[205,195,215,188,225][n%5],x=n%160;
+ const sky=`<defs><linearGradient id="s${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 32%)"/><stop offset="1" stop-color="hsl(${hue} 75% 62%)"/></linearGradient></defs>`;
+ const o=`<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sky}`;
+ if(kind==='mountain')return o+`<rect width="400" height="240" fill="url(#s${n})"/><circle cx="${300-x/2}" cy="60" r="22" fill="#ffd68a"/><path d="M0 170 90 90 150 120 230 60 320 130 400 100V240H0z" fill="#0f4f8a"/><path d="M0 200 110 140 200 170 290 130 400 170V240H0z" fill="#2f8a5a"/><path d="M0 214h400v26H0z" fill="#1f86d6"/></svg>`;
+ if(kind==='beach'||kind==='pool')return o+`<rect width="400" height="240" fill="url(#s${n})"/><circle cx="80" cy="56" r="20" fill="#ffd68a"/><path d="M0 120h400v60H0z" fill="#1f86d6"/><path d="M0 120h400" stroke="#cfe9ff" stroke-width="2"/><path d="M0 180c100-20 300-20 400 0v60H0z" fill="${kind==='pool'?'#e9f3fd':'#f3dcae'}"/>${kind==='pool'?'<rect x="40" y="190" width="220" height="30" rx="6" fill="#4fc3f7"/><rect x="250" y="130" width="120" height="60" fill="#fff"/><path d="M240 132l70-30 70 30z" fill="#0a3561"/><rect x="270" y="150" width="30" height="40" fill="#1468c4"/>':`<path d="M${300+x/4} 200c-4-40 0-70 10-96" stroke="#7a5230" stroke-width="7" fill="none"/><g fill="#2f8a5a"><path d="M${310+x/4} 104c-30-6-50 4-60 18 24-6 40-8 60-18z"/><path d="M${310+x/4} 104c30-10 50-2 62 12-26-4-42-4-62-12z"/><path d="M${310+x/4} 104c-6-24 6-40 20-48-2 20-8 34-20 48z"/></g>`}</svg>`;
+ if(kind==='room')return o+`<rect width="400" height="240" fill="url(#s${n})"/><path d="M0 200h400v40H0z" fill="#0f4f8a"/><rect x="110" y="70" width="180" height="140" fill="#f4f8fc"/><path d="M100 72h200l-14-20H114z" fill="#0a3561"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${126+c*40}" y="${86+r*36}" width="26" height="22" rx="2" fill="${(r+c+n)%3?'#7fc0f0':'#ffd68a'}"/>`).join('')).join('')}<rect x="184" y="182" width="32" height="28" fill="#ff6a3d"/></svg>`;
+ if(kind==='church')return o+`<rect width="400" height="240" fill="url(#s${n})"/><path d="M0 210h400v30H0z" fill="#0f4f8a"/><rect x="130" y="100" width="140" height="110" fill="#f1e6d0"/><rect x="180" y="50" width="40" height="160" fill="#e6d6b8"/><path d="M176 52l24-26 24 26z" fill="#0a3561"/><path d="M200 8v18M192 16h16" stroke="#fff" stroke-width="3"/><path d="M186 210v-36a14 14 0 0 1 28 0v36z" fill="#0a3561"/><circle cx="200" cy="80" r="8" fill="#0a3561"/></svg>`;
+ if(kind==='boat')return o+`<rect width="400" height="240" fill="url(#s${n})"/><path d="M0 130h400v110H0z" fill="#1f86d6"/><path d="M0 130h400" stroke="#cfe9ff" stroke-width="2"/><g transform="translate(${90+x/2} 118)"><path d="M-20 10h220" stroke="#fff" stroke-width="3"/><path d="M0 4h180l-16 14H16z" fill="#fff"/><path d="M4 9h172" stroke="#ff6a3d" stroke-width="4"/><rect x="60" y="-16" width="56" height="20" fill="#dbeeff"/><rect x="56" y="-21" width="64" height="6" fill="#1468c4"/></g><path d="M0 200c60-10 120 10 200 0s140-10 200 0" stroke="#7fc0f0" stroke-width="3" fill="none" opacity=".6"/></svg>`;
+ return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="w${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 80% 52%)"/><stop offset="1" stop-color="hsl(${hue} 85% 18%)"/></linearGradient></defs><rect width="400" height="240" fill="url(#w${n})"/><path d="M60 0l30 240h40L100 0zM240 0l10 240h50L270 0z" fill="#fff" opacity=".08"/><path d="M0 240v-40c50-14 90 6 140-6s90-20 140-4 80 0 120-6v56z" fill="#062a52"/><g stroke="#ff7d57" stroke-width="6" fill="none" stroke-linecap="round"><path d="M${60+x/3} 214c-4-24 6-40 2-58M${76+x/3} 214c8-18 20-26 22-40"/></g><g stroke="#3fd0c9" stroke-width="5" fill="none" stroke-linecap="round"><path d="M300 222c-2-20 4-30-4-48M316 222c4-18 14-24 12-42"/></g><ellipse cx="200" cy="218" rx="30" ry="14" fill="#ffd166"/>${[0,1,2,3,4].map(i=>`<path transform="translate(${150+i*22+(i%2)*8} ${80+(i%3)*16})" d="M0 0c6-5 15-5 20 0-5 5-14 5-20 0zM20 0l6-5v10z" fill="#ffb199"/>`).join('')}</svg>`;
+}
+function cover(it,kind){return okId(it.img)?`<img src="/_blob/${esc(it.img)}" alt="" loading="lazy">`:art(it.art||COLS[kind].art,h(it.title))}
+const tagsOf=it=>Array.isArray(it.tags)?it.tags:String(it.tags||'').split(',').map(s=>s.trim()).filter(Boolean);
+const sorted=k=>[...state[k]].sort((a,b)=>k==='announcements'?(!!b.featured-!!a.featured)||String(b.date).localeCompare(String(a.date)):(!!b.featured-!!a.featured)||String(a.title).localeCompare(String(b.title)));
+const fmtDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return esc(d);const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})};
+
+function cardHTML(it,k){
+ const t=tagsOf(it).slice(0,3);
+ return `<article class="card"><div class="cover">${cover(it,k)}<span class="tag">${esc(COLS[k].one[0].toUpperCase()+COLS[k].one.slice(1))}${it.featured?' · Featured':''}</span></div><div class="body"><span class="place">${esc(it.place)}</span><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${t.length?`<div class="chips">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${it.price||it.contact||it.dur?`<div class="meta"><span class="price">${esc(it.price)}${it.dur?` <span class="small">· ${esc(it.dur)}</span>`:''}</span><span>${esc(it.contact)}</span></div>`:''}</div></article>`;
+}
+function annHTML(it){return `<article class="ann${it.featured?' pin':''}"><time>${fmtDate(it.date)}</time><div>${it.place?`<span class="k">${esc(it.place)}</span>`:''}<h3>${esc(it.title)}</h3><p>${esc(it.body)}</p></div></article>`}
+const emptyHTML=k=>`<div class="empty">No ${esc(COLS[k].label.toLowerCase())} yet. Editors can add them in <a href="#admin">Admin</a>.</div>`;
+
+function renderSite(){
+ for(const k of KEYS){const el=$('#g-'+k),list=sorted(k);el.innerHTML=list.length?list.map(it=>k==='announcements'?annHTML(it):cardHTML(it,k)).join(''):emptyHTML(k)}
+ const a=sorted('announcements').slice(0,3);
+ $('#strip').innerHTML='<b>Latest</b>'+(a.length?a.map(x=>`<a href="#news" style="flex:none">${esc(x.title)} <span style="color:#9fc4ec">· ${fmtDate(x.date)}</span></a>`).join('<span style="opacity:.4">|</span>'):'<span>No announcements right now.</span>');
+ document.querySelectorAll('.sample-note').forEach(n=>{const k=n.closest('section').id==='news'?'announcements':n.closest('section').id;n.style.display=state[k].some(x=>x.sample||!live[k])?'':'none'});
+ search();
+}
+function search(){
+ const q=$('#q').value.trim().toLowerCase(),r=$('#results');
+ if(!q){r.classList.remove('on');return}
+ const hits=[];for(const k of KEYS)for(const it of state[k])if([it.title,it.place,it.body,tagsOf(it).join(' ')].join(' ').toLowerCase().includes(q))hits.push([it,k]);
+ $('#rTitle').textContent=`${hits.length} result${hits.length===1?'':'s'} for “${$('#q').value.trim()}”`;
+ $('#rGrid').innerHTML=hits.length?hits.map(([it,k])=>k==='announcements'?cardHTML({...it,price:fmtDate(it.date)},k):cardHTML(it,k)).join(''):'<div class="empty">Nothing matched. Try “dive”, “hike” or a barangay name.</div>';
+ r.classList.add('on');
+}
+
+function renderAdmin(){
+ $('#tabs').innerHTML=KEYS.map(k=>`<button class="btn" role="tab" type="button" data-tab="${k}" aria-selected="${k===tab}">${COLS[k].label} (${state[k].length})</button>`).join('');
+ $('#listTitle').textContent=COLS[tab].label;
+ const list=sorted(tab);
+ $('#list').innerHTML=list.length?list.map(it=>`<div class="row${editing===it.id?' sel':''}"><div class="th">${tab==='announcements'?art('boat',h(it.title)):cover(it,tab)}</div><div class="t"><b>${esc(it.title)}</b><span>${esc(tab==='announcements'?fmtDate(it.date):it.place)}${it.featured?' · Featured':''}</span></div><div class="act"><button class="btn" type="button" data-edit="${esc(it.id)}">Edit</button><button class="btn danger" type="button" data-del="${esc(it.id)}">${armed===it.id?'Confirm':'Delete'}</button></div></div>`).join(''):`<div class="empty" style="border:0">No ${COLS[tab].label.toLowerCase()} yet.</div>`;
+ renderForm();
+}
+function renderForm(){
+ const c=COLS[tab],it=editing?state[tab].find(x=>x.id===editing)||{}:{};
+ if(!editing)draftImg='';
+ const val=k=>k==='tags'?tagsOf(it).join(', '):(it[k]??'');
+ const field=([k,l,t])=>t==='area'?`<label>${l}<textarea name="${k}">${esc(val(k))}</textarea></label>`:`<label>${l}<input name="${k}" type="${t||'text'}" value="${esc(val(k))}"${k==='title'?' required':''}></label>`;
+ const short=c.f.filter(x=>x[2]!=='area'&&x[0]!=='title'),long=c.f.filter(x=>x[2]==='area');
+ $('#ed').innerHTML=`<h3>${editing?'Edit '+esc(c.one):'New '+esc(c.one)}</h3>${field(c.f[0])}<div class="two">${short.map(field).join('')}</div>${long.map(field).join('')}
+ ${tab!=='announcements'?`<div class="two"><label>Cover illustration<select name="art">${['reef','beach','pool','room','boat','mountain','church'].map(a=>`<option${(it.art||c.art)===a?' selected':''}>${a}</option>`).join('')}</select></label><label>Photo (optional)<input type="file" accept="image/*" id="img"></label></div><div class="prev" id="prev"></div>${draftImg?'<button class="btn" type="button" id="rmImg">Remove photo</button>':''}`:''}
+ <label class="chk"><input type="checkbox" name="featured"${it.featured?' checked':''}>${tab==='announcements'?'Pin to top':'Feature this listing'}</label>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" type="submit">${editing?'Save changes':'Publish'}</button>${editing?'<button class="btn" type="button" id="cancel">Cancel</button>':''}</div><div class="status" id="st"></div>`;
+ preview();
+}
+function preview(){const p=$('#prev');if(!p)return;const f=$('#ed');p.innerHTML=okId(draftImg)?`<img src="/_blob/${esc(draftImg)}" alt="">`:art(f.art.value,h(f.title.value||'x'))}
+const status=(m,err)=>{const s=$('#st');if(s){s.textContent=m;s.className='status'+(err?' err':'')}};
+
+async function save(e){
+ e.preventDefault();const f=new FormData($('#ed')),d={};
+ for(const[k]of COLS[tab].f)d[k]=String(f.get(k)||'').trim();
+ if(!d.title){status('Please enter a name.',true);return}
+ if(d.tags!==undefined)d.tags=d.tags.split(',').map(s=>s.trim()).filter(Boolean);
+ if(tab!=='announcements'){d.art=f.get('art');d.img=draftImg||''}
+ d.featured=!!f.get('featured');d.updated=Date.now();
+ const id=editing||(d.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40).replace(/^-|-$/g,'')||'item')+'-'+Date.now().toString(36);
+ if(!db){const i=state[tab].findIndex(x=>x.id===id);i>=0?state[tab][i]={id,...d}:state[tab].push({id,...d});editing=null;renderSite();renderAdmin();status('Preview only: saving needs a signed-in editor on claude.ai.',true);return}
+ status('Saving…');
+ try{await db.collection(tab).doc(id).set(d);editing=null;draftImg='';renderAdmin();status('Saved. The site is updated.')}
+ catch(err){status('Could not save: you may not have edit access to this site.',true)}
+}
+async function del(id){
+ if(armed!==id){armed=id;renderAdmin();return}
+ armed=null;
+ if(!db){state[tab]=state[tab].filter(x=>x.id!==id);renderSite();renderAdmin();return}
+ try{await db.collection(tab).doc(id).delete();if(editing===id)editing=null}catch(e){status('Could not delete: no edit access.',true)}
+ renderAdmin();
+}
+async function upload(file){
+ if(!assets){status('Photo upload is available to the site’s editors on claude.ai.',true);return}
+ if(file.size>8e6){status('Please choose an image under 8 MB.',true);return}
+ status('Uploading photo…');
+ try{const r=await assets.upload(file);draftImg=r.id;preview();status('Photo attached. Remember to save.')}catch(e){status('Upload failed. Try a smaller JPEG or PNG.',true)}
+}
+
+function route(){const a=location.hash==='#admin';document.body.classList.toggle('admin',a);$('#cms').classList.toggle('on',a);if(a){renderAdmin();scrollTo(0,0)}}
+addEventListener('hashchange',route);
+$('#findForm').addEventListener('submit',e=>{e.preventDefault();search();if($('#q').value.trim())$('#results').scrollIntoView()});
+$('#q').addEventListener('input',search);
+$('#clearQ').addEventListener('click',()=>{$('#q').value='';search()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;editing=null;armed=null;renderAdmin()}});
+$('#list').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');if(ed){editing=ed.dataset.edit;armed=null;const it=state[tab].find(x=>x.id===editing);draftImg=it&&okId(it.img)?it.img:'';renderAdmin();$('#ed').scrollIntoView({block:'nearest'})}if(dl)del(dl.dataset.del)});
+$('#newBtn').addEventListener('click',()=>{editing=null;armed=null;renderAdmin()});
+$('#ed').addEventListener('submit',save);
+$('#ed').addEventListener('click',e=>{if(e.target.id==='cancel'){editing=null;renderAdmin()}if(e.target.id==='rmImg'){draftImg='';renderForm()}});
+$('#ed').addEventListener('change',e=>{if(e.target.id==='img'&&e.target.files[0])upload(e.target.files[0]);if(e.target.name==='art')preview()});
+$('#ed').addEventListener('input',e=>{if(e.target.name==='title')preview()});
+
+renderSite();route();
+if(window.claude&&claude.use){
+ claude.use('assets').then(a=>{assets=a}).catch(()=>{});
+ claude.use('db').then(d=>{
+  if(!d)return;db=d;
+  const timer=setTimeout(()=>{},10000);
+  for(const k of KEYS){
+   db.collection(k).onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+    clearTimeout(timer);live[k]=true;state[k]=snap.docs.map(s=>({id:s.id,...s.data()}));
+    renderSite();if(document.body.classList.contains('admin'))renderAdmin();
+   },()=>{});
+  }
+ }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>

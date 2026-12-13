@@ -1,0 +1,308 @@
+{
+  "destinations": [
+    {
+      "id": "twin-rocks",
+      "title": "Twin Rocks Marine Sanctuary",
+      "place": "San Teodoro",
+      "tags": [
+        "Reef",
+        "Snorkel",
+        "Schooling jacks"
+      ],
+      "body": "A protected reef with a small sunken boat, giant clams and a resident school of jacks. Shallow enough for snorkellers near the rocks.",
+      "art": "reef",
+      "featured": true,
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "cathedral-rock",
+      "title": "Cathedral Rock",
+      "place": "San Teodoro",
+      "tags": [
+        "Sanctuary",
+        "Underwater cross",
+        "All levels"
+      ],
+      "body": "Twin pinnacles in a marine sanctuary, known for the cross set on the reef and dense soft coral and fish life.",
+      "art": "reef",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "secret-bay",
+      "title": "Secret Bay",
+      "place": "Anilao",
+      "tags": [
+        "Muck diving",
+        "Macro",
+        "Frogfish"
+      ],
+      "body": "Black-sand slopes famous with photographers for frogfish, mimic octopus and rare critters at night.",
+      "art": "reef",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "gulugod-baboy",
+      "title": "Mt. Gulugod Baboy",
+      "place": "Malimatoc",
+      "tags": [
+        "Hike",
+        "Sunrise",
+        "Views"
+      ],
+      "body": "A grassy ridge above town with wide views over Balayan Bay, Batangas Bay and Maricaban Island. An easy-to-moderate climb.",
+      "art": "mountain",
+      "featured": true,
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "mainit-point",
+      "title": "Mainit Point",
+      "place": "Mainit",
+      "tags": [
+        "Advanced",
+        "Currents",
+        "Big fish"
+      ],
+      "body": "Warm volcanic vents and strong currents bring tuna, trevally and reef sharks. For experienced divers with a guide.",
+      "art": "reef",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "mabini-church",
+      "title": "St. Francis of Paola Parish",
+      "place": "Poblacion",
+      "tags": [
+        "Heritage",
+        "Town centre"
+      ],
+      "body": "The town church at the heart of the Poblacion, a short stop for visitors exploring the market and plaza.",
+      "art": "church",
+      "updated": 1796893930000,
+      "sample": true
+    }
+  ],
+  "resorts": [
+    {
+      "id": "coral-cove",
+      "title": "Coral Cove Dive Resort",
+      "place": "Anilao",
+      "price": "₱4,800 / night",
+      "contact": "0917 000 0001",
+      "tags": [
+        "House reef",
+        "Dive shop",
+        "Pool"
+      ],
+      "body": "Seafront rooms over a house reef, with daily boat dives to the sanctuaries.",
+      "art": "beach",
+      "featured": true,
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "balayan-villas",
+      "title": "Balayan Bay Villas",
+      "place": "Bagalangit",
+      "price": "₱6,200 / night",
+      "contact": "0917 000 0002",
+      "tags": [
+        "Infinity pool",
+        "Sunset deck"
+      ],
+      "body": "Hillside villas with a cliff pool facing the bay; quiet and good for families.",
+      "art": "pool",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "mapalad",
+      "title": "Mapalad Beach Resort",
+      "place": "San Jose",
+      "price": "₱2,900 / night",
+      "contact": "0917 000 0003",
+      "tags": [
+        "Day tour",
+        "Kayaks",
+        "Cottages"
+      ],
+      "body": "Simple cottages and a pebble beach, popular for day tours and barkada trips.",
+      "art": "beach",
+      "updated": 1796893930000,
+      "sample": true
+    }
+  ],
+  "hotels": [
+    {
+      "id": "bayview-inn",
+      "title": "Poblacion Bayview Inn",
+      "place": "Poblacion",
+      "price": "₱1,800 / night",
+      "contact": "0917 000 0011",
+      "tags": [
+        "Wi-Fi",
+        "Near market"
+      ],
+      "body": "Clean, air-conditioned rooms a short walk from the town plaza.",
+      "art": "room",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "ridge-hotel",
+      "title": "Anilao Ridge Hotel",
+      "place": "Malimatoc",
+      "price": "₱3,200 / night",
+      "contact": "0917 000 0012",
+      "tags": [
+        "Restaurant",
+        "Trailhead shuttle"
+      ],
+      "body": "Close to the Gulugod Baboy trail with early breakfast for hikers.",
+      "art": "room",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "seabreeze",
+      "title": "Sea Breeze Pension House",
+      "place": "Anilao",
+      "price": "₱1,200 / night",
+      "contact": "0917 000 0013",
+      "tags": [
+        "Budget",
+        "Dive gear rinse"
+      ],
+      "body": "Budget rooms for divers on a shoestring, near the main jump-off.",
+      "art": "room",
+      "updated": 1796893930000,
+      "sample": true
+    }
+  ],
+  "activities": [
+    {
+      "id": "scuba",
+      "title": "Scuba diving",
+      "place": "Anilao dive sites",
+      "price": "from ₱1,500 / dive",
+      "dur": "Half day",
+      "tags": [
+        "Certified divers",
+        "Courses"
+      ],
+      "body": "Boat dives to sanctuaries and muck sites. Resorts offer intro dives and certification courses.",
+      "art": "reef",
+      "featured": true,
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "snorkel",
+      "title": "Snorkelling trip",
+      "place": "Twin Rocks",
+      "price": "from ₱800",
+      "dur": "2–3 hours",
+      "tags": [
+        "Families",
+        "Beginners"
+      ],
+      "body": "Bangka trip to shallow reefs with gear rental and a guide.",
+      "art": "boat",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "hike",
+      "title": "Gulugod Baboy sunrise hike",
+      "place": "Malimatoc",
+      "price": "from ₱300",
+      "dur": "3–4 hours",
+      "tags": [
+        "Hikers",
+        "Photographers"
+      ],
+      "body": "Pre-dawn climb with a local guide to catch the sunrise over the bays.",
+      "art": "mountain",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "island-hop",
+      "title": "Island hopping",
+      "place": "Balayan Bay",
+      "price": "from ₱3,500 / boat",
+      "dur": "Full day",
+      "tags": [
+        "Groups",
+        "Beach"
+      ],
+      "body": "Hire a bangka to visit beaches and coves around the peninsula and nearby islands.",
+      "art": "boat",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "freedive",
+      "title": "Freediving lessons",
+      "place": "Anilao",
+      "price": "from ₱3,000",
+      "dur": "1 day",
+      "tags": [
+        "Beginners",
+        "Ocean lovers"
+      ],
+      "body": "Breath-hold training in calm bays with certified instructors.",
+      "art": "reef",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "macro",
+      "title": "Underwater macro photography",
+      "place": "Secret Bay",
+      "price": "from ₱2,000",
+      "dur": "Night dive",
+      "tags": [
+        "Photographers"
+      ],
+      "body": "Guided muck dives with spotters who know where the critters hide.",
+      "art": "reef",
+      "updated": 1796893930000,
+      "sample": true
+    }
+  ],
+  "announcements": [
+    {
+      "id": "a1",
+      "title": "Coastal clean-up this Saturday",
+      "date": "2026-12-12",
+      "place": "Event",
+      "body": "Volunteers meet at the municipal pier at 6:00 AM. Gloves and sacks provided.",
+      "featured": true,
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "a2",
+      "title": "Holiday traffic advisory on the coastal road",
+      "date": "2026-12-08",
+      "place": "Advisory",
+      "body": "Expect heavier traffic through the Poblacion on weekends this December. Plan extra travel time.",
+      "updated": 1796893930000,
+      "sample": true
+    },
+    {
+      "id": "a3",
+      "title": "Sanctuary fees collected through resorts",
+      "date": "2026-11-28",
+      "place": "Notice",
+      "body": "Divers and snorkellers pay sanctuary fees at their resort or dive centre before boarding.",
+      "updated": 1796893930000,
+      "sample": true
+    }
+  ]
+}
