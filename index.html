@@ -4,172 +4,214 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visit Mabini, Batangas</title>
-<meta name="claude:search" content="A tourism website for Mabini, Batangas and the Anilao dive coast, with sections for destinations, resorts, hotels, activities and announcements. Visitors browse and search listings; editors manage every listing and post news through a built-in admin panel (CMS) with image uploads. Ocean-blue design with an illustrated coastal hero scene, like a municipal tourism portal.">
+<meta name="claude:search" content="The official-style tourism website of Mabini, Batangas and the Anilao dive coast, with destinations, resorts, hotels, activities and announcements. Visitors browse and search listings; editors manage every listing and post news through a built-in admin panel (CMS) with photo uploads. Refined ocean-blue design with the municipal seal, a serif display face and an illustrated coastal hero, like a modern destination-marketing site.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: bright, welcoming municipal tourism portal; sunlit, unhurried, confident
-   IDEA: a dive-boat's chart of the Anilao coast: what lies above and below the waterline
-   PICTURE: layered coastal scene: Gulugod Baboy ridge, a bangka on the bay, reef and fish below
-   COLOUR and TYPE: deep sea #0a3561, Anilao blue #1468c4, coral #ff6a3d accent; Archivo + Inter
-   LAYOUT: full-bleed scene hero, news strip, card grids per section, CMS behind #admin */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061627);--ink:light-dark(#0b2340,#e4eefa);--mut:light-dark(#4a6280,#9db4cf);--blue:light-dark(#1468c4,#5aa8ff);--deep:#0a3561;--sea:light-dark(#e9f3fd,#0b2440);--card:light-dark(#ffffff,#0d2238);--line:light-dark(#d3e2f2,#1d3a5c);--coral:#ff6a3d}
+/* VOICE: calm, assured destination brand; generous air, fine rules, nothing loud
+   IDEA: a premium travel guide to the Anilao coast: the bay at dusk, then well-set listings
+   PICTURE: full-bleed coastal scene, ridge and bangka above, reef below, washed by a navy veil
+   COLOUR and TYPE: navy #071f3d, Anilao blue #0f5fb8, white; seal supplies the gold; Playfair Display + Inter
+   LAYOUT: hero with glass search, floating figures card, editorial section heads, card grids */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06101d);--soft:light-dark(#f4f7fb,#0a1828);--card:light-dark(#ffffff,#0d1d31);--ink:light-dark(#0b1b2e,#e9eff7);--mut:light-dark(#5a6b80,#9cacc0);--blue:light-dark(#0f5fb8,#62adff);--navy:#071f3d;--line:light-dark(#e4eaf1,#1a2f49);--shadow:light-dark(0 1px 2px rgba(7,31,61,.05),0 1px 2px rgba(0,0,0,.4)),light-dark(0 18px 40px -24px rgba(7,31,61,.28),0 18px 40px -24px rgba(0,0,0,.7))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;line-height:1.2}
-a{color:var(--blue)}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.scroll{overflow-x:auto}.small{font-size:13px;color:var(--mut)}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4vw,48px)}h3{font-size:21px;line-height:1.25}
+a{color:var(--blue)}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(56px,7vw,112px) max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--blue)}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.scroll{overflow-x:auto;scrollbar-width:none}.small{font-size:13px;color:var(--mut)}html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
-.nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
-.logo img{border-radius:50%;flex:none;display:block}.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 18px Archivo,sans-serif;flex:none}
-.links{display:flex;gap:4px;margin-left:auto}.links a{color:#dbe9fa;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;flex:none;white-space:nowrap}
-.links a:hover,.links a[aria-current]{background:rgba(255,255,255,.12);color:#fff}
-@media(max-width:860px){.nav .wrap{flex-wrap:wrap;gap:4px}.links{margin-left:0;width:100%}}
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,20px);max-width:none}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;flex:none}
+.logo img{border-radius:50%;display:block}.logo b{display:block;font:600 19px "Playfair Display",serif;line-height:1.1}.logo span{display:block;font-size:12.5px;color:var(--mut)}
+.links{display:flex;align-items:center;gap:2px;margin-left:auto}.links a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;flex:none;white-space:nowrap;opacity:.82}
+.links a:hover{opacity:1;background:var(--soft)}.links a.adm{border:1px solid var(--line);opacity:1;margin-left:8px}
+@media(max-width:900px){.nav .wrap{flex-wrap:wrap;gap:6px}.links{margin-left:0;width:100%}.links a.adm{margin-left:0}}
 </style>
 <nav class="nav"><div class="wrap">
-  <a class="logo" href="#top"><img src="logo.png" width="40" height="40" alt="Seal of the Municipality of Mabini, Batangas">Visit Mabini</a>
-  <div class="links scroll"><a href="#destinations">Destinations</a><a href="#resorts">Resorts</a><a href="#hotels">Hotels</a><a href="#activities">Activities</a><a href="#news">Announcements</a><a href="#admin" id="adminLink">Admin</a></div>
+  <a class="logo" href="#top"><img src="logo.png" width="44" height="44" alt="Seal of the Municipality of Mabini, Batangas"><div><b>Visit Mabini</b><span>Batangas, Philippines</span></div></a>
+  <div class="links scroll"><a href="#destinations">Destinations</a><a href="#resorts">Resorts</a><a href="#hotels">Hotels</a><a href="#activities">Activities</a><a href="#news">Announcements</a><a href="#plan">Plan your trip</a><a href="#admin" class="adm" id="adminLink">Admin</a></div>
 </div></nav>
 
 <main id="site">
 <style>
-.hero{position:relative;min-height:clamp(540px,80vh,740px);background:#0b3d6e;color:#fff;overflow:hidden}
+.hero{position:relative;min-height:clamp(560px,86vh,820px);background:var(--navy);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,88px) max(5vw,16px) 0}
-.seal{width:clamp(72px,9vw,104px);height:auto;display:block;margin-bottom:18px;border-radius:50%;box-shadow:0 8px 28px rgba(0,0,0,.35)}
-.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:12ch}
-.hero p{font-size:18px;max-width:44ch;color:#d6e8fb;margin:16px 0 24px}
-.find{display:flex;gap:8px;max-width:520px;background:#fff;border-radius:999px;padding:6px}
-.find input{flex:1;border:0;background:transparent;font:16px Inter,sans-serif;padding:0 14px;color:#0b2340;min-height:44px}
-.fish{animation:swim 14s linear infinite}@keyframes swim{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,40,.82) 0%,rgba(5,20,40,.45) 45%,rgba(5,20,40,0) 75%),linear-gradient(0deg,rgba(5,20,40,.7),rgba(5,20,40,0) 45%)}
+.hero .in{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,20px) clamp(96px,12vh,140px)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#cfe0f3;margin-bottom:20px}.kicker img{border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.hero h1{font-size:clamp(44px,6.6vw,84px);font-weight:500;max-width:13ch;line-height:1.02}
+.hero h1 em{font-style:italic;color:#bfe0ff}
+.hero p{font-size:18px;max-width:46ch;color:#d3e2f2;margin:20px 0 32px}
+.find{display:flex;gap:6px;max-width:560px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);border-radius:999px;padding:6px}
+.find input{flex:1;border:0;background:transparent;font:16px Inter,sans-serif;padding:0 18px;color:#fff;min-height:46px}.find input::placeholder{color:#c6d7ea}
+.find .btn{background:#fff;color:var(--navy);border-color:#fff}
+@media(max-width:700px){.hero .boat{display:none}.hero .veil{background:linear-gradient(0deg,rgba(5,20,40,.85),rgba(5,20,40,.35))}}
+.fish{animation:swim 16s ease-in-out infinite alternate}@keyframes swim{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
 </style>
 <header class="hero" id="top">
-  <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3561"/><stop offset=".55" stop-color="#1b6bb8"/><stop offset="1" stop-color="#7fc0f0"/></linearGradient>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f86d6"/><stop offset=".35" stop-color="#0f5ea8"/><stop offset="1" stop-color="#062a52"/></linearGradient>
-      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <g id="f"><path d="M0 0c8-7 20-7 26 0-6 7-18 7-26 0zM26 0l8-6v12z"/><circle cx="6" cy="-1" r="1.4" fill="#062a52"/></g>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a52"/><stop offset=".6" stop-color="#2f78bd"/><stop offset="1" stop-color="#a9d3f2"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8bd3"/><stop offset=".3" stop-color="#11589e"/><stop offset="1" stop-color="#05213f"/></linearGradient>
+      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#ffe7b0"/><stop offset=".35" stop-color="#ffd38a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient>
+      <g id="f"><path d="M0 0c8-6 19-6 25 0-6 6-17 6-25 0zM25 0l7-5v10z"/></g>
     </defs>
-    <rect width="1200" height="400" fill="url(#sky)"/>
-    <circle cx="1010" cy="120" r="46" fill="#ffd68a" opacity=".9"/><circle cx="1010" cy="120" r="80" fill="#ffd68a" opacity=".12"/>
-    <path d="M520 330 640 250 700 268 760 210 820 236 880 190 960 240 1040 228 1200 300V340H520z" fill="#0f4f8a"/>
-    <path d="M600 340 700 286 760 300 830 262 900 290 980 270 1080 300 1200 290V345H600z" fill="#0b3f70"/>
-    <path d="M0 330 120 312 230 322 330 314V340H0z" fill="#1a5d98" opacity=".7"/>
-    <rect y="338" width="1200" height="282" fill="url(#sea)"/>
-    <path d="M0 338h1200" stroke="#bfe3ff" stroke-width="2" opacity=".7"/>
-    <g opacity=".9"><path d="M140 338l40 282h60l-60-282zM420 338l20 282h80l-60-282zM820 338l-10 282h70l-20-282z" fill="url(#ray)"/></g>
-    <g transform="translate(300 326)">
-      <path d="M-20 4h300" stroke="#e8f3ff" stroke-width="3"/><path d="M-30 4l20 -14M290 4l-20-14" stroke="#e8f3ff" stroke-width="3"/>
-      <path d="M0 0h260l-22 18H24z" fill="#ffffff"/><path d="M6 6h248" stroke="#ff6a3d" stroke-width="5"/>
-      <rect x="90" y="-26" width="80" height="26" rx="3" fill="#dbeeff"/><rect x="84" y="-32" width="92" height="7" rx="2" fill="#1468c4"/>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <circle cx="930" cy="250" r="150" fill="url(#sun)"/><circle cx="930" cy="250" r="30" fill="#fff1cf"/>
+    <path d="M480 372 600 286 660 304 730 236 800 268 870 214 960 270 1050 252 1200 330V384H480z" fill="#285f97" opacity=".85"/>
+    <path d="M560 384 680 322 750 340 830 296 910 326 1000 304 1110 336 1200 326V392H560z" fill="#173f6c"/>
+    <path d="M0 376 140 356 260 368 380 360V388H0z" fill="#3a76ad" opacity=".6"/>
+    <rect y="386" width="1200" height="294" fill="url(#sea)"/>
+    <path d="M0 386h1200" stroke="#d8eeff" stroke-width="1.5" opacity=".8"/>
+    <path d="M760 392c40 2 80-2 120 0s80 4 120 0" stroke="#fff3d6" stroke-width="2" opacity=".5" fill="none"/><path d="M800 404c30 2 60-2 90 0" stroke="#fff3d6" stroke-width="2" opacity=".35" fill="none"/>
+    <path d="M200 386l40 294h60l-56-294zM520 386l16 294h80l-56-294zM900 386l-8 294h70l-18-294z" fill="url(#ray)"/>
+    <g class="boat" transform="translate(640 376)">
+      <path d="M-24 8h290" stroke="#f2f8ff" stroke-width="2.5"/><path d="M-34 8l20-12M276 8l-20-12" stroke="#f2f8ff" stroke-width="2.5"/>
+      <path d="M0 0h240l-20 16H22z" fill="#ffffff"/><path d="M6 6h228" stroke="#0f5fb8" stroke-width="4"/>
+      <rect x="84" y="-24" width="74" height="24" rx="3" fill="#e2f0ff"/><rect x="78" y="-30" width="86" height="7" rx="2" fill="#0b2a52"/>
     </g>
-    <g fill="#ffb199" class="fish"><use href="#f" x="700" y="420"/><use href="#f" x="740" y="436"/><use href="#f" x="720" y="452"/><use href="#f" x="770" y="414"/><use href="#f" x="790" y="446"/></g>
-    <g fill="#9fd8ff" class="fish" style="animation-duration:20s"><use href="#f" x="200" y="470" transform="scale(.8)"/><use href="#f" x="240" y="486" transform="scale(.8)"/><use href="#f" x="1100" y="560" transform="scale(.8)"/></g>
-    <path d="M0 620V560c60-20 90 10 150-6s80-40 140-20 100 10 160-4 90 20 150 10 120-36 200-14 120 10 190-6 140 20 210 10V620z" fill="#04203f"/>
-    <g fill="#ff7d57"><path d="M180 560c-6-30 8-54 4-70m4 70c10-24 26-34 30-52" stroke="#ff7d57" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="184" cy="488" r="8"/><circle cx="218" cy="506" r="8"/></g>
-    <g fill="#ffd166"><ellipse cx="560" cy="566" rx="40" ry="20"/><ellipse cx="548" cy="560" rx="10" ry="6" fill="#ffe7a3"/></g>
-    <g stroke="#3fd0c9" stroke-width="6" fill="none" stroke-linecap="round"><path d="M930 580c-4-30 6-48-6-74M950 580c6-26 22-36 18-62M970 584c-2-20 16-28 10-48"/></g>
-    <g fill="#7b5cff" opacity=".85"><path d="M1060 590c0-30 40-30 40 0z"/></g>
+    <g fill="#ffc9b3" opacity=".85" class="fish"><use href="#f" x="300" y="480"/><use href="#f" x="338" y="494"/><use href="#f" x="318" y="510"/><use href="#f" x="362" y="474"/><use href="#f" x="380" y="504"/></g>
+    <g fill="#bfe5ff" opacity=".7" class="fish" style="animation-duration:22s"><use href="#f" x="980" y="560"/><use href="#f" x="1012" y="574"/><use href="#f" x="960" y="586"/></g>
+    <path d="M0 680V620c60-18 100 8 160-6s90-36 150-18 100 8 160-4 100 18 160 8 120-32 200-12 120 8 190-6 120 18 180 10V680z" fill="#031a33"/>
+    <g stroke="#ff8a66" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"><path d="M120 624c-4-28 6-48 2-66M138 624c8-22 22-30 26-48"/></g>
+    <g stroke="#43cdc4" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"><path d="M1040 636c-4-28 6-44-6-70M1060 636c6-24 20-32 16-58"/></g>
+    <ellipse cx="760" cy="628" rx="38" ry="18" fill="#ffd77a" opacity=".9"/>
   </svg>
+  <div class="veil"></div>
   <div class="in">
-    <img class="seal" src="logo.png" width="104" height="104" alt="Seal of the Municipality of Mabini, Batangas">
-    <h1>Mabini, Batangas: the coast of Anilao</h1>
-    <p>Reefs, ridges and quiet bays two to three hours south of Manila. Find where to dive, stay, hike and eat, and what's happening in town.</p>
-    <form class="find" id="findForm" role="search"><input id="q" type="search" placeholder="Search resorts, dive sites, activities…" aria-label="Search"><button class="btn pri" type="submit">Search</button></form>
+    <div class="kicker"><img src="logo.png" width="40" height="40" alt="Seal of the Municipality of Mabini, Batangas">Municipality of Mabini, Batangas</div>
+    <h1>Where the reef meets the <em>ridge</em></h1>
+    <p>Marine sanctuaries, muck-diving bays and sunrise hikes, two to three hours south of Manila. Plan where to dive, stay and explore on the Anilao coast.</p>
+    <form class="find" id="findForm" role="search"><input id="q" type="search" placeholder="Search dive sites, resorts, activities" aria-label="Search the site"><button class="btn" type="submit">Search</button></form>
   </div>
 </header>
 
 <style>
-.strip{background:var(--deep);color:#fff}.strip .wrap{display:flex;gap:16px;align-items:center;padding:14px max(5vw,16px);max-width:none}
-.strip b{flex:none;background:var(--coral);padding:4px 10px;border-radius:999px;font-size:13px}.strip a{color:#fff;text-decoration:none}
+.figs{position:relative;z-index:2;max-width:1240px;margin:-56px auto 0;padding:0 max(5vw,20px)}
+.figs .box{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.figs a{display:block;padding:22px 26px;text-decoration:none;color:var(--ink);border-left:1px solid var(--line);transition:background .2s}.figs a:first-child{border-left:0}.figs a:hover{background:var(--soft)}
+.figs b{display:block;font:500 34px/1 "Playfair Display",serif;color:var(--blue)}.figs span{font-size:14px;color:var(--mut)}
+@media(max-width:700px){.figs .box{grid-template-columns:repeat(2,minmax(0,1fr))}.figs a:nth-child(3){border-left:0}.figs a:nth-child(n+3){border-top:1px solid var(--line)}}
+.news-bar{max-width:1240px;margin:28px auto 0;padding:0 max(5vw,20px)}
+.news-bar .scroll{display:flex;gap:28px;align-items:center;font-size:14.5px;white-space:nowrap}
+.news-bar b{flex:none;font-weight:600;color:var(--blue)}.news-bar a{color:var(--ink);text-decoration:none;flex:none}.news-bar a:hover{color:var(--blue)}.news-bar a span{color:var(--mut)}
 .results{display:none}.results.on{display:block}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}.sec-head p{margin:8px 0 0;color:var(--mut);max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(10,53,97,.06),0 10px 30px -18px rgba(10,53,97,.35)}
-.cover{aspect-ratio:5/3;background:var(--sea);position:relative}.cover svg,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;left:12px;top:12px;background:rgba(6,22,39,.75);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.body p{margin:0;color:var(--mut)}
-.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px;font-size:14px}
-.price{font-weight:600;color:var(--ink);white-space:nowrap}.place{color:var(--blue);font-weight:600;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;background:var(--sea);border-radius:999px;padding:2px 10px}
-.alt{background:var(--sea)}
-.empty{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--mut);text-align:center}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:44px}
+.head .lab{display:block;color:var(--blue);font-weight:600;font-size:14.5px;margin-bottom:14px}.head p{margin:0;color:var(--mut);font-size:17px;max-width:52ch}
+@media(max-width:760px){.head{grid-template-columns:1fr;margin-bottom:32px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px}
+@media(min-width:980px){.grid .big.full{grid-column:1/-1}.grid .full.big{grid-template-columns:1.6fr 1fr}.grid .big{grid-column:span 2}.grid .big .cover{aspect-ratio:auto;height:100%;min-height:260px}.grid .big{display:grid;grid-template-columns:1.2fr 1fr}.grid .big .body{padding:28px}.grid .big h3{font-size:28px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px)}
+.cover{aspect-ratio:4/3;background:var(--soft);position:relative;overflow:hidden}.cover svg,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cover svg,.card:hover .cover img{transform:scale(1.04)}
+.tag{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);color:#0b1b2e;font-size:12.5px;font-weight:500;padding:5px 12px;border-radius:999px}
+.feat{position:absolute;right:14px;top:14px;background:var(--navy);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}.body p{margin:0;color:var(--mut);font-size:15.5px}
+.place{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px}.place svg{flex:none;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.chips span{font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.price{font-weight:600;font-size:15.5px;white-space:nowrap}.price small{font-weight:400;color:var(--mut);font-size:13.5px}.tel{display:inline-flex;align-items:center;gap:6px;color:var(--mut);white-space:nowrap}
+.alt{background:var(--soft)}
+.empty{padding:36px;border:1px dashed var(--line);border-radius:20px;color:var(--mut);text-align:center;grid-column:1/-1}
+.note{margin:28px 0 0}
 </style>
-<div class="strip"><div class="wrap scroll" id="strip"><b>Latest</b><span class="small" style="color:#cfe2f8">Loading announcements…</span></div></div>
+<div class="figs"><div class="box" id="stats"></div></div>
+<div class="news-bar"><div class="scroll" id="strip"><b>Latest</b><span class="small">Loading announcements…</span></div></div>
 
-<section class="band results" id="results"><div class="wrap"><div class="sec-head"><div><h2 id="rTitle">Search results</h2></div><button class="btn" id="clearQ" type="button">Clear search</button></div><div class="grid" id="rGrid"></div></div></section>
+<section class="band results" id="results"><div class="wrap"><div class="head"><div><span class="lab">Search</span><h2 id="rTitle">Search results</h2></div><div><button class="btn" id="clearQ" type="button">Clear search</button></div></div><div class="grid" id="rGrid"></div></div></section>
 
-<section class="band" id="destinations"><div class="wrap"><div class="sec-head"><div><h2>Destinations</h2><p>Marine sanctuaries, muck-diving bays and the ridge above it all. Most dive sites sit along the Anilao peninsula's western shore.</p></div></div><div class="grid" id="g-destinations"></div></div></section>
-<section class="band alt" id="resorts"><div class="wrap"><div class="sec-head"><div><h2>Resorts</h2><p>Beach and dive resorts along the coast, many with house reefs and boat dives included.</p></div></div><div class="grid" id="g-resorts"></div><p class="small sample-note">Listings shown are sample entries; replace them in Admin.</p></div></section>
-<section class="band" id="hotels"><div class="wrap"><div class="sec-head"><div><h2>Hotels and inns</h2><p>Rooms in the Poblacion and up the hills, for travellers who want town access and lower rates.</p></div></div><div class="grid" id="g-hotels"></div><p class="small sample-note">Listings shown are sample entries; replace them in Admin.</p></div></section>
-<section class="band alt" id="activities"><div class="wrap"><div class="sec-head"><div><h2>Things to do</h2><p>From first-time snorkels to dawn hikes. Prices are typical starting rates; confirm with the operator.</p></div></div><div class="grid" id="g-activities"></div></div></section>
+<section class="band" id="destinations"><div class="wrap"><div class="head"><div><span class="lab">Explore</span><h2>Destinations</h2></div><p>Marine sanctuaries, muck-diving bays and the ridge above it all. Most dive sites line the western shore of the Anilao peninsula.</p></div><div class="grid" id="g-destinations"></div></div></section>
+<section class="band alt" id="resorts"><div class="wrap"><div class="head"><div><span class="lab">Stay by the sea</span><h2>Resorts</h2></div><p>Beach and dive resorts along the coast, many with house reefs and daily boat dives.</p></div><div class="grid" id="g-resorts"></div><p class="small note sample-note">Listings shown are sample entries; replace them in Admin.</p></div></section>
+<section class="band" id="hotels"><div class="wrap"><div class="head"><div><span class="lab">Stay in town</span><h2>Hotels and inns</h2></div><p>Rooms in the Poblacion and up the hills, for travellers who want town access and lower rates.</p></div><div class="grid" id="g-hotels"></div><p class="small note sample-note">Listings shown are sample entries; replace them in Admin.</p></div></section>
+<section class="band alt" id="activities"><div class="wrap"><div class="head"><div><span class="lab">Experiences</span><h2>Things to do</h2></div><p>From first-time snorkels to dawn hikes. Prices are typical starting rates; confirm with the operator.</p></div><div class="grid" id="g-activities"></div></div></section>
 
 <style>
-.news{display:grid;gap:14px}.ann{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.ann time{font:800 15px Archivo,sans-serif;color:var(--blue)}.ann .k{display:inline-block;font-size:13px;background:var(--sea);border-radius:999px;padding:2px 10px;margin-bottom:6px}
-.ann.pin{border-color:var(--coral);box-shadow:inset 4px 0 0 var(--coral)}.ann p{margin:6px 0 0;color:var(--mut)}
-@media(max-width:600px){.ann{grid-template-columns:1fr;gap:4px}}
+.news{display:grid;gap:0;border-top:1px solid var(--line)}
+.ann{display:grid;grid-template-columns:96px minmax(0,1fr);gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.ann .d{text-align:center;border:1px solid var(--line);border-radius:16px;padding:12px 0;align-self:start;background:var(--card)}
+.ann .d b{display:block;font:500 34px/1 "Playfair Display",serif;color:var(--blue)}.ann .d span{font-size:13px;color:var(--mut)}
+.ann .k{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:6px}.ann .k i{font-style:normal;color:var(--blue);font-weight:600}
+.ann h3{font-size:24px}.ann p{margin:8px 0 0;color:var(--mut);max-width:70ch}
+.ann.pin .d{background:var(--navy);border-color:var(--navy)}.ann.pin .d b{color:#fff}.ann.pin .d span{color:#bcd0e6}
+@media(max-width:600px){.ann{grid-template-columns:72px minmax(0,1fr);gap:16px}.ann .d b{font-size:26px}.ann h3{font-size:20px}}
 </style>
-<section class="band" id="news"><div class="wrap"><div class="sec-head"><div><h2>Announcements</h2><p>Advisories, events and notices from the municipality and local operators.</p></div></div><div class="news" id="g-announcements"></div><p class="small sample-note">Announcements shown are samples; post real ones in Admin.</p></div></section>
+<section class="band" id="news"><div class="wrap"><div class="head"><div><span class="lab">From the municipality</span><h2>Announcements</h2></div><p>Advisories, events and notices from the municipality and local operators.</p></div><div class="news" id="g-announcements"></div><p class="small note sample-note">Announcements shown are samples; post real ones in Admin.</p></div></section>
 
 <style>
-.plan{background:var(--deep);color:#e4eefa}.plan h2{color:#fff}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:24px}
-.cols h3{color:#fff;margin-bottom:8px}.cols p{margin:0;color:#bcd3ee}
-footer{background:#041326;color:#9db4cf;padding:28px max(5vw,16px);font-size:14px}footer .brand{display:flex;align-items:center;gap:12px}footer .brand img{border-radius:50%;flex:none}footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.plan{background:var(--navy);color:#dbe6f3}.plan h2{color:#fff}.plan .head p{color:#a9bdd4}.plan .head .lab{color:#8cc4ff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.cols div{border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;background:rgba(255,255,255,.03)}
+.cols svg{color:#8cc4ff;margin-bottom:18px}.cols h3{color:#fff;margin-bottom:10px}.cols p{margin:0;color:#b4c6da;font-size:15.5px}
+footer{background:#04142a;color:#9fb2c8;padding:56px max(5vw,20px) 32px;font-size:14.5px}
+footer .top{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:40px;max-width:1240px;margin:0 auto;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .brand{display:flex;gap:16px;align-items:flex-start}footer .brand img{border-radius:50%;flex:none}footer .brand b{display:block;color:#fff;font:600 22px "Playfair Display",serif;margin-bottom:6px}footer .brand p{margin:0;max-width:40ch}
+footer h4{color:#fff;font:600 14.5px Inter,sans-serif;margin:0 0 12px}footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a{color:#9fb2c8;text-decoration:none}footer a:hover{color:#fff}
+footer .bot{max-width:1240px;margin:0 auto;padding-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+@media(max-width:760px){footer .top{grid-template-columns:1fr 1fr}footer .brand{grid-column:1/-1}}
 </style>
 <section class="band plan" id="plan"><div class="wrap">
-  <h2>Getting to Mabini</h2>
+  <div class="head"><div><span class="lab">Plan your trip</span><h2>Getting to Mabini</h2></div><p>Mabini sits on the Calumpang peninsula between Balayan Bay and Batangas Bay, an easy drive from Metro Manila.</p></div>
   <div class="cols">
-    <div><h3>By car</h3><p>From Metro Manila take SLEX and the STAR Tollway toward Batangas City, then the coastal road through Bauan to Mabini. Plan on 2.5 to 3.5 hours depending on traffic.</p></div>
-    <div><h3>By bus and jeepney</h3><p>Ride a bus to the Batangas City Grand Terminal, then a jeepney or van bound for Mabini or Anilao. Tricycles cover the last stretch to most resorts.</p></div>
-    <div><h3>Before you dive</h3><p>Marine sanctuaries collect environmental and diving fees, usually through your resort or dive centre. Bring your certification card and reef-safe sunscreen.</p></div>
+    <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg><h3>By car</h3><p>From Metro Manila take SLEX and the STAR Tollway toward Batangas City, then the coastal road through Bauan to Mabini. Plan on 2.5 to 3.5 hours depending on traffic.</p></div>
+    <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 21l1-4M16 21l-1-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg><h3>By bus and jeepney</h3><p>Ride a bus to the Batangas City Grand Terminal, then a jeepney or van bound for Mabini or Anilao. Tricycles cover the last stretch to most resorts.</p></div>
+    <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-3 6 3 9 0s6 3 9 0M3 17c3-3 6 3 9 0s6 3 9 0"/><circle cx="12" cy="6" r="2.5"/></svg><h3>Before you dive</h3><p>Marine sanctuaries collect environmental and diving fees, usually through your resort or dive centre. Bring your certification card and reef-safe sunscreen.</p></div>
   </div>
 </div></section>
 </main>
 
 <style>
-#cms{display:none}#cms.on{display:block}body.admin #site{display:none}
-.tabs{display:flex;gap:6px;margin:20px 0}.tabs button{flex:none}.tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
-@media(max-width:820px){.split{grid-template-columns:1fr}}
-.list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
-.row{display:flex;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
-.row .th{width:64px;height:44px;border-radius:8px;overflow:hidden;position:relative;flex:none;background:var(--sea)}.row .th svg,.row .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.row .t{flex:1}.row .t b{display:block}.row .t span{font-size:13px;color:var(--mut)}
-.row .act{display:flex;gap:6px;flex:none}.row .act .btn{min-height:40px;padding:0 12px;font-size:14px}
-.row.sel{background:var(--sea)}
-form.ed{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
-.ed label{display:grid;gap:6px;font-weight:600;font-size:14px}
-.ed input,.ed select,.ed textarea{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
-.ed textarea{min-height:120px;resize:vertical}.ed .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
-.ed .chk{display:flex;gap:10px;align-items:center;font-weight:500}.ed .chk input{min-height:auto;width:20px;height:20px}
-.prev{aspect-ratio:5/3;max-width:260px;border-radius:12px;overflow:hidden;position:relative;background:var(--sea)}.prev svg,.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.status{min-height:22px;font-size:14px;color:var(--mut)}.status.err{color:#d93b1a}
+#cms{display:none;background:var(--soft);min-height:80vh}#cms.on{display:block}body.admin #site,body.admin .figs{display:none}
+.tabs{display:flex;gap:6px;margin:0 0 24px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%}
+.tabs button{flex:none;border:0;background:transparent}.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.lhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.list{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.row{display:flex;gap:14px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row .th{width:68px;height:50px;border-radius:10px;overflow:hidden;position:relative;flex:none;background:var(--soft)}.row .th svg,.row .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row .t{flex:1}.row .t b{display:block;font-weight:600}.row .t span{font-size:13px;color:var(--mut)}
+.row .act{display:flex;gap:6px;flex:none}.row .act .btn{min-height:40px;padding:0 14px;font-size:14px}
+.row.sel{background:var(--soft)}
+form.ed{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:16px;box-shadow:var(--shadow)}
+.ed h3{font-size:26px}.ed label{display:grid;gap:6px;font-weight:500;font-size:14px}
+.ed input,.ed select,.ed textarea{font:16px Inter,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
+.ed textarea{min-height:130px;resize:vertical}.ed .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px}
+.ed .chk{display:flex;gap:10px;align-items:center;font-weight:400}.ed .chk input{min-height:auto;width:20px;height:20px;accent-color:var(--blue)}
+.prev{aspect-ratio:4/3;max-width:280px;border-radius:14px;overflow:hidden;position:relative;background:var(--soft)}.prev svg,.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.status{min-height:22px;font-size:14px;color:var(--mut)}.status.err{color:#d23a1d}
 .danger{color:#c0391b}
 </style>
 <section class="band" id="cms"><div class="wrap">
-  <div class="sec-head"><div><h2>Content manager</h2><p>Add, edit and remove what visitors see. Changes publish to the live site as soon as you save. Only the site's editors can save.</p></div><a class="btn" href="#top">View site</a></div>
+  <div class="head"><div><span class="lab">Admin</span><h2>Content manager</h2></div><div><p>Add, edit and remove what visitors see. Changes go live as soon as you save; only the site's editors can save.</p><p style="margin-top:14px"><a class="btn" href="#top">View site</a></p></div></div>
   <div class="tabs scroll" role="tablist" id="tabs"></div>
   <div class="split">
-    <div><div class="sec-head" style="margin-bottom:12px"><b id="listTitle"></b><button class="btn pri" id="newBtn" type="button">+ New</button></div><div class="list" id="list"></div></div>
+    <div><div class="lhead"><b id="listTitle"></b><button class="btn pri" id="newBtn" type="button">+ New</button></div><div class="list" id="list"></div></div>
     <form class="ed" id="ed" autocomplete="off"></form>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span class="brand"><img src="logo.png" width="44" height="44" alt="">Visit Mabini · Municipality of Mabini, Batangas tourism portal</span><span>Content managed in the site's Admin panel</span></div></footer>
+<footer>
+  <div class="top">
+    <div class="brand"><img src="logo.png" width="60" height="60" alt=""><div><b>Visit Mabini</b><p>The tourism portal of the Municipality of Mabini, Batangas: home of the Anilao dive coast and Mt. Gulugod Baboy.</p></div></div>
+    <div><h4>Explore</h4><ul><li><a href="#destinations">Destinations</a></li><li><a href="#activities">Things to do</a></li><li><a href="#plan">Getting here</a></li></ul></div>
+    <div><h4>Stay</h4><ul><li><a href="#resorts">Resorts</a></li><li><a href="#hotels">Hotels and inns</a></li><li><a href="#news">Announcements</a></li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 Municipality of Mabini, Batangas</span><a href="#admin">Editor sign-in</a></div>
+</footer>
 
 <script>
 {
@@ -231,17 +273,25 @@ const tagsOf=it=>Array.isArray(it.tags)?it.tags:String(it.tags||'').split(',').m
 const sorted=k=>[...state[k]].sort((a,b)=>k==='announcements'?(!!b.featured-!!a.featured)||String(b.date).localeCompare(String(a.date)):(!!b.featured-!!a.featured)||String(a.title).localeCompare(String(b.title)));
 const fmtDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return esc(d);const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'})};
 
-function cardHTML(it,k){
- const t=tagsOf(it).slice(0,3);
- return `<article class="card"><div class="cover">${cover(it,k)}<span class="tag">${esc(COLS[k].one[0].toUpperCase()+COLS[k].one.slice(1))}${it.featured?' · Featured':''}</span></div><div class="body"><span class="place">${esc(it.place)}</span><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${t.length?`<div class="chips">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${it.price||it.contact||it.dur?`<div class="meta"><span class="price">${esc(it.price)}${it.dur?` <span class="small">· ${esc(it.dur)}</span>`:''}</span><span>${esc(it.contact)}</span></div>`:''}</div></article>`;
+const PIN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const TEL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+function cardHTML(it,k,big){
+ const t=tagsOf(it).slice(0,big?4:3),type=COLS[k].one[0].toUpperCase()+COLS[k].one.slice(1);
+ const foot=it.price||it.contact||it.dur?`<div class="foot"><span class="price">${esc(it.price)}${it.dur?` <small>· ${esc(it.dur)}</small>`:''}</span>${it.contact?`<span class="tel">${TEL}${esc(it.contact)}</span>`:''}</div>`:'';
+ return `<article class="card${big?' big':''}${big===2?' full':''}"><div class="cover">${cover(it,k)}<span class="tag">${esc(type)}</span>${it.featured?'<span class="feat">Featured</span>':''}</div><div class="body">${it.place?`<span class="place">${PIN}${esc(it.place)}</span>`:''}<h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${t.length?`<div class="chips">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${foot}</div></article>`;
 }
-function annHTML(it){return `<article class="ann${it.featured?' pin':''}"><time>${fmtDate(it.date)}</time><div>${it.place?`<span class="k">${esc(it.place)}</span>`:''}<h3>${esc(it.title)}</h3><p>${esc(it.body)}</p></div></article>`}
+function annHTML(it){
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(it.date||'');const d=m?new Date(+m[1],m[2]-1,+m[3]):null;
+ const box=d?`<b>${d.getDate()}</b><span>${d.toLocaleDateString('en-PH',{month:'short',year:'numeric'})}</span>`:`<span>${esc(it.date)}</span>`;
+ return `<article class="ann${it.featured?' pin':''}"><div class="d">${box}</div><div><span class="k">${it.place?`<i>${esc(it.place)}</i>`:''}${it.featured?'<span>Pinned</span>':''}</span><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p></div></article>`;
+}
 const emptyHTML=k=>`<div class="empty">No ${esc(COLS[k].label.toLowerCase())} yet. Editors can add them in <a href="#admin">Admin</a>.</div>`;
 
 function renderSite(){
- for(const k of KEYS){const el=$('#g-'+k),list=sorted(k);el.innerHTML=list.length?list.map(it=>k==='announcements'?annHTML(it):cardHTML(it,k)).join(''):emptyHTML(k)}
+ for(const k of KEYS){const el=$('#g-'+k),list=sorted(k);el.innerHTML=list.length?list.map((it,i)=>k==='announcements'?annHTML(it):cardHTML(it,k,(k==='destinations'&&i===0&&it.featured&&list.length>2)?1:(k==='destinations'&&list[0].featured&&list.length>2&&i===list.length-1&&(list.length+1)%3?((list.length+1)%3===1?2:1):0))).join(''):emptyHTML(k)}
+ $('#stats').innerHTML=[['destinations','Destinations'],['resorts','Resorts'],['hotels','Hotels and inns'],['activities','Things to do']].map(([k,l])=>`<a href="#${k}"><b>${state[k].length}</b><span>${l}</span></a>`).join('');
  const a=sorted('announcements').slice(0,3);
- $('#strip').innerHTML='<b>Latest</b>'+(a.length?a.map(x=>`<a href="#news" style="flex:none">${esc(x.title)} <span style="color:#9fc4ec">· ${fmtDate(x.date)}</span></a>`).join('<span style="opacity:.4">|</span>'):'<span>No announcements right now.</span>');
+ $('#strip').innerHTML='<b>Latest</b>'+(a.length?a.map(x=>`<a href="#news">${esc(x.title)} <span>· ${fmtDate(x.date)}</span></a>`).join(''):'<span class="small">No announcements right now.</span>');
  document.querySelectorAll('.sample-note').forEach(n=>{const k=n.closest('section').id==='news'?'announcements':n.closest('section').id;n.style.display=state[k].some(x=>x.sample||!live[k])?'':'none'});
  search();
 }
