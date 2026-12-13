@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visit Mabini, Batangas</title>
-<meta name="claude:search" content="The official-style tourism website of Mabini, Batangas and the Anilao dive coast, with destinations, resorts, hotels, activities and announcements. Visitors browse and search listings; editors manage every listing and post news through a separate admin portal (CMS) with photo uploads. Refined ocean-blue design with the municipal seal, a serif display face and an illustrated coastal hero, like a modern destination-marketing site.">
+<meta name="claude:search" content="The official-style tourism website of Mabini, Batangas and the Anilao dive coast, with destinations, resorts, hotels, activities and announcements. Visitors browse and search listings; editors manage every listing and post news through a separate admin portal (CMS) with photo uploads. Refined ocean-blue design with the municipal seal, a serif display face and an aerial photo of the coast as the hero, like a modern destination-marketing site.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,8 +47,8 @@ a{color:var(--blue)}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(56p
 <main id="site">
 <style>
 .hero{position:relative;min-height:clamp(560px,86vh,820px);background:var(--navy);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,40,.82) 0%,rgba(5,20,40,.45) 45%,rgba(5,20,40,0) 75%),linear-gradient(0deg,rgba(5,20,40,.7),rgba(5,20,40,0) 45%)}
+.hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;animation:drift 24s ease-out both}@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,38,.78) 0%,rgba(4,18,38,.42) 42%,rgba(4,18,38,0) 70%),linear-gradient(0deg,rgba(4,18,38,.72),rgba(4,18,38,0) 50%),linear-gradient(180deg,rgba(4,18,38,.35),rgba(4,18,38,0) 25%)}
 .hero .in{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,20px) clamp(96px,12vh,140px)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#cfe0f3;margin-bottom:20px}.kicker img{border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .hero h1{font-size:clamp(44px,6.6vw,84px);font-weight:500;max-width:13ch;line-height:1.02}
@@ -57,39 +57,10 @@ a{color:var(--blue)}.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(56p
 .find{display:flex;gap:6px;max-width:560px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);border-radius:999px;padding:6px}
 .find input{flex:1;border:0;background:transparent;font:16px Inter,sans-serif;padding:0 18px;color:#fff;min-height:46px}.find input::placeholder{color:#c6d7ea}
 .find .btn{background:#fff;color:var(--navy);border-color:#fff}
-@media(max-width:700px){.hero .boat{display:none}.hero .veil{background:linear-gradient(0deg,rgba(5,20,40,.85),rgba(5,20,40,.35))}}
-.fish{animation:swim 16s ease-in-out infinite alternate}@keyframes swim{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@media(max-width:700px){.hero .photo{object-position:72% center}.hero .veil{background:linear-gradient(0deg,rgba(5,20,40,.85),rgba(5,20,40,.35))}}
 </style>
 <header class="hero" id="top">
-  <svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a52"/><stop offset=".6" stop-color="#2f78bd"/><stop offset="1" stop-color="#a9d3f2"/></linearGradient>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8bd3"/><stop offset=".3" stop-color="#11589e"/><stop offset="1" stop-color="#05213f"/></linearGradient>
-      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <radialGradient id="sun"><stop offset="0" stop-color="#ffe7b0"/><stop offset=".35" stop-color="#ffd38a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient>
-      <g id="f"><path d="M0 0c8-6 19-6 25 0-6 6-17 6-25 0zM25 0l7-5v10z"/></g>
-    </defs>
-    <rect width="1200" height="420" fill="url(#sky)"/>
-    <circle cx="930" cy="250" r="150" fill="url(#sun)"/><circle cx="930" cy="250" r="30" fill="#fff1cf"/>
-    <path d="M480 372 600 286 660 304 730 236 800 268 870 214 960 270 1050 252 1200 330V384H480z" fill="#285f97" opacity=".85"/>
-    <path d="M560 384 680 322 750 340 830 296 910 326 1000 304 1110 336 1200 326V392H560z" fill="#173f6c"/>
-    <path d="M0 376 140 356 260 368 380 360V388H0z" fill="#3a76ad" opacity=".6"/>
-    <rect y="386" width="1200" height="294" fill="url(#sea)"/>
-    <path d="M0 386h1200" stroke="#d8eeff" stroke-width="1.5" opacity=".8"/>
-    <path d="M760 392c40 2 80-2 120 0s80 4 120 0" stroke="#fff3d6" stroke-width="2" opacity=".5" fill="none"/><path d="M800 404c30 2 60-2 90 0" stroke="#fff3d6" stroke-width="2" opacity=".35" fill="none"/>
-    <path d="M200 386l40 294h60l-56-294zM520 386l16 294h80l-56-294zM900 386l-8 294h70l-18-294z" fill="url(#ray)"/>
-    <g class="boat" transform="translate(640 376)">
-      <path d="M-24 8h290" stroke="#f2f8ff" stroke-width="2.5"/><path d="M-34 8l20-12M276 8l-20-12" stroke="#f2f8ff" stroke-width="2.5"/>
-      <path d="M0 0h240l-20 16H22z" fill="#ffffff"/><path d="M6 6h228" stroke="#0f5fb8" stroke-width="4"/>
-      <rect x="84" y="-24" width="74" height="24" rx="3" fill="#e2f0ff"/><rect x="78" y="-30" width="86" height="7" rx="2" fill="#0b2a52"/>
-    </g>
-    <g fill="#ffc9b3" opacity=".85" class="fish"><use href="#f" x="300" y="480"/><use href="#f" x="338" y="494"/><use href="#f" x="318" y="510"/><use href="#f" x="362" y="474"/><use href="#f" x="380" y="504"/></g>
-    <g fill="#bfe5ff" opacity=".7" class="fish" style="animation-duration:22s"><use href="#f" x="980" y="560"/><use href="#f" x="1012" y="574"/><use href="#f" x="960" y="586"/></g>
-    <path d="M0 680V620c60-18 100 8 160-6s90-36 150-18 100 8 160-4 100 18 160 8 120-32 200-12 120 8 190-6 120 18 180 10V680z" fill="#031a33"/>
-    <g stroke="#ff8a66" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"><path d="M120 624c-4-28 6-48 2-66M138 624c8-22 22-30 26-48"/></g>
-    <g stroke="#43cdc4" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"><path d="M1040 636c-4-28 6-44-6-70M1060 636c6-24 20-32 16-58"/></g>
-    <ellipse cx="760" cy="628" rx="38" ry="18" fill="#ffd77a" opacity=".9"/>
-  </svg>
+  <img class="photo" src="hero.jpg" width="1200" height="630" alt="Aerial view of the Mabini coastline at sunset: a pebble beach lined with bangkas, resort cottages and forested hills" fetchpriority="high">
   <div class="veil"></div>
   <div class="in">
     <div class="kicker"><img src="logo.png" width="40" height="40" alt="Seal of the Municipality of Mabini, Batangas">Municipality of Mabini, Batangas</div>
