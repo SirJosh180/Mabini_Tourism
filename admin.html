@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visit Mabini · Content portal</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, capable back office for the tourism team; dense but calm
+   IDEA: an editor's desk: a navy sidebar like a ledger spine, white working sheets beside it
+   PICTURE: the dashboard figures and the working table are the picture; editor slides in from the right
+   COLOUR and TYPE: navy #071f3d sidebar, Anilao blue #0f5fb8 actions, white sheets; Playfair Display titles, Inter UI
+   LAYOUT: sidebar + topbar + content; collapses to a top tab bar under 860px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#06101d);--card:light-dark(#ffffff,#0d1d31);--ink:light-dark(#0b1b2e,#e9eff7);--mut:light-dark(#5a6b80,#9cacc0);--blue:light-dark(#0f5fb8,#62adff);--navy:#071f3d;--line:light-dark(#e4eaf1,#1a2f49);--soft:light-dark(#f4f7fb,#0a1828);--warn:light-dark(#9a5b00,#ffc266);--warnbg:light-dark(#fff5e0,#2b2010);--shadow:0 1px 2px rgba(7,31,61,.05),0 14px 32px -22px rgba(7,31,61,.3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--blue)}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px}.btn.danger{color:#c0391b}.btn.danger.armed{background:#c0391b;border-color:#c0391b;color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.side{background:var(--navy);color:#c7d6e8;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px 22px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none}
+.brand img{border-radius:50%;flex:none}.brand b{display:block;font:600 18px "Playfair Display",serif}.brand span{font-size:12.5px;color:#9db3cc}
+.menu{display:grid;gap:2px;margin:18px 0;padding:0}
+.menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#c7d6e8;text-decoration:none;font-weight:500;flex:none}
+.menu a:hover{background:rgba(255,255,255,.06);color:#fff}.menu a[aria-current=page]{background:rgba(255,255,255,.1);color:#fff}
+.menu a svg{flex:none;opacity:.85}.menu a em{margin-left:auto;font-style:normal;font-size:12.5px;background:rgba(255,255,255,.1);padding:1px 8px;border-radius:999px}
+.side .bot{margin-top:auto;display:grid;gap:12px}
+.conn{display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:12px;border-radius:12px;background:rgba(255,255,255,.05)}
+.dot{width:9px;height:9px;border-radius:50%;background:#f5b041;flex:none;margin-top:5px}.conn.on .dot{background:#3fd38a}
+.side .site{color:#fff;text-decoration:none;font-size:14px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;text-align:center}
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;z-index:20;padding:12px 14px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+ .brand{padding:0;border:0;order:1}.side .bot{order:2}.menu{order:3}.brand span{display:none}.menu{display:flex;overflow-x:auto;margin:0;width:100%;scrollbar-width:none}.menu a em{display:none}.side .bot{margin:0 0 0 auto;display:flex}.conn{display:none}.side .site{padding:6px 12px}}
+</style>
+<div class="app">
+<aside class="side">
+  <a class="brand" href="#dashboard"><img src="logo.png" width="42" height="42" alt="Seal of the Municipality of Mabini, Batangas"><div><b>Visit Mabini</b><span>Content portal</span></div></a>
+  <nav class="menu" id="menu" aria-label="Portal sections"></nav>
+  <div class="bot">
+    <div class="conn" id="conn"><span class="dot"></span><span id="connText">Connecting…</span></div>
+    <a class="site" href="index.html">View public site ↗</a>
+  </div>
+</aside>
+
+<style>
+.main{padding:28px clamp(16px,3vw,40px) 64px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.top h1{font-size:clamp(28px,3vw,36px)}.top p{margin:4px 0 0;color:var(--mut)}
+.top .tools{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.top input{font:15px Inter,sans-serif;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);width:260px;max-width:100%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px;margin-bottom:24px}
+.stat{padding:20px 22px;text-decoration:none;color:var(--ink);display:block}.stat:hover{border-color:var(--blue)}
+.stat span{font-size:13.5px;color:var(--mut)}.stat b{display:block;font:500 38px/1.1 "Playfair Display",serif;color:var(--blue);margin:6px 0 2px}.stat small{color:var(--mut);font-size:12.5px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+.panel h2{font-size:21px}.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px 12px}
+.feed{list-style:none;margin:0;padding:0 8px 10px}.feed li{display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:12px;cursor:pointer}.feed li:hover{background:var(--soft)}
+.feed .th{width:52px;height:40px;border-radius:8px;overflow:hidden;position:relative;flex:none;background:var(--soft)}.th svg,.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feed .t{flex:1}.feed .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feed .t span{font-size:12.5px;color:var(--mut)}
+.warn{margin:0 22px 16px;padding:14px 16px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:14px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 22px}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.chip.f{background:var(--navy);border-color:var(--navy);color:#fff}.chip.s{background:var(--warnbg);border-color:transparent;color:var(--warn)}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+</style>
+<main class="main">
+  <div class="top"><div><h1 id="title">Dashboard</h1><p id="sub"></p></div><div class="tools" id="tools"><input id="filter" type="search" placeholder="Filter this list" aria-label="Filter this list"><button class="btn pri" id="newBtn" type="button">+ New</button></div></div>
+  <div id="view"></div>
+</main>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;font-size:13px;color:var(--mut);padding:14px 16px;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+.nm{display:flex;gap:14px;align-items:center}.nm .th{width:64px;height:48px;border-radius:10px;overflow:hidden;position:relative;flex:none;background:var(--soft)}.nm b{font-weight:600;display:block}.nm span{font-size:12.5px;color:var(--mut)}
+td.act{text-align:right;white-space:nowrap}td.act .btn{margin-left:6px}.when{white-space:nowrap;color:var(--mut);font-size:13.5px}
+@media(max-width:720px){thead{display:none}tbody tr{display:grid;grid-template-columns:1fr auto;padding:12px 8px;border-bottom:1px solid var(--line)}tbody td{border:0;padding:4px 8px}td.st,td.wh{grid-column:1}td.act{grid-row:1;grid-column:2}td.act .btn{margin:0 0 0 4px}}
+</style>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(4,16,32,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--card);z-index:41;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px rgba(0,0,0,.35)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}.dh h2{font-size:24px}
+.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+form.ed{flex:1;overflow-y:auto;padding:22px 24px;display:grid;gap:16px;align-content:start}
+.ed label{display:grid;gap:6px;font-weight:500;font-size:13.5px}
+.ed input,.ed select,.ed textarea{font:16px Inter,sans-serif;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.ed textarea{min-height:140px;resize:vertical}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.chk{display:flex!important;grid-template-columns:none;gap:10px;align-items:center;font-weight:400!important}.chk input{width:20px!important;min-height:20px!important;height:20px;accent-color:var(--blue)}
+.prev{aspect-ratio:4/3;max-width:300px;border-radius:14px;overflow:hidden;position:relative;background:var(--soft)}.prev svg,.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.df{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px 24px;border-top:1px solid var(--line)}.df .st{font-size:13.5px;color:var(--mut);margin-left:auto}.df .st.err{color:#d23a1d}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:90vw}.toast.on{opacity:1;transform:translate(-50%,0)}.toast.err{background:#a8321a}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Editor" aria-hidden="true">
+  <div class="dh"><h2 id="dTitle">New entry</h2><button class="x" id="dClose" type="button" aria-label="Close editor">×</button></div>
+  <form class="ed" id="ed" autocomplete="off"></form>
+  <div class="df"><button class="btn pri" type="submit" form="ed" id="saveBtn">Publish</button><button class="btn" type="button" id="dCancel">Cancel</button><span class="st" id="st"></span></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="shared.js"></script>
+<script>
+{
+const {COLS,KEYS,esc,h,okId,art,cover,tagsOf,sortList,fmtDate}=M;
+const $=s=>document.querySelector(s);
+let editK='destinations',state=M.fresh(),live={},db=null,assets=null,view='dashboard',editing=null,isNew=false,draftImg='',armed=null;
+const ICON={dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',destinations:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',resorts:'<path d="M3 20c3-2 6 2 9 0s6 2 9 0"/><path d="M12 16V7M12 7c-3-3-6-2-8 0M12 7c3-3 6-2 8 0M12 7c-1-3 0-4 2-5"/>',hotels:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',activities:'<path d="M3 12c3-3 6 3 9 0s6 3 9 0M3 17c3-3 6 3 9 0s6 3 9 0"/><circle cx="12" cy="6" r="2.5"/>',announcements:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>'};
+const ico=k=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const all=()=>KEYS.flatMap(k=>state[k].map(it=>({it,k})));
+const when=t=>t?new Date(t).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}):'—';
+const thumb=(it,k)=>k==='announcements'?art('boat',h(it.title)):cover(it,k);
+const one=k=>COLS[k].one;
+function toast(m,err){const t=$('#toast');t.textContent=m;t.className='toast on'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='toast',2800)}
+
+function renderMenu(){
+ $('#menu').innerHTML=['dashboard',...KEYS].map(k=>`<a href="#${k}"${view===k?' aria-current="page"':''}>${ico(k)}${k==='dashboard'?'Dashboard':esc(COLS[k].label)}${k!=='dashboard'?`<em>${state[k].length}</em>`:''}</a>`).join('');
+ const c=$('#conn');c.classList.toggle('on',!!db);
+ $('#connText').textContent=db?'Live: changes publish to the site':'Preview mode: open this portal on claude.ai as an editor to save changes';
+}
+function render(){
+ renderMenu();
+ const dash=view==='dashboard';
+ $('#filter').style.display=dash?'none':'';
+ $('#newBtn').textContent=dash?'+ New announcement':'+ New '+one(view);
+ if(dash)return renderDash();
+ $('#title').textContent=COLS[view].label;
+ $('#sub').textContent=`${state[view].length} ${state[view].length===1?'entry':'entries'} · ${state[view].filter(x=>x.featured).length} ${view==='announcements'?'pinned':'featured'}`;
+ renderTable();
+}
+function renderDash(){
+ const hr=new Date().getHours();
+ $('#title').textContent=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+ $('#sub').textContent='Here is what visitors see on the Visit Mabini site right now.';
+ const samples=all().filter(x=>x.it.sample),recent=all().sort((a,b)=>(b.it.updated||0)-(a.it.updated||0)).slice(0,7),ann=sortList('announcements',state.announcements).slice(0,4);
+ $('#view').innerHTML=`<div class="stats">${KEYS.map(k=>`<a class="panel stat" href="#${k}"><span>${esc(COLS[k].label)}</span><b>${state[k].length}</b><small>${state[k].filter(x=>x.featured).length} ${k==='announcements'?'pinned':'featured'}</small></a>`).join('')}</div>
+ <div class="cols">
+  <section class="panel"><div class="ph"><h2>Recently updated</h2></div>${recent.length?`<ul class="feed">${recent.map(({it,k})=>`<li data-k="${k}" data-id="${esc(it.id)}"><span class="th">${thumb(it,k)}</span><span class="t"><b>${esc(it.title)}</b><span>${esc(COLS[k].label)} · ${when(it.updated)}</span></span>${it.sample?'<span class="chip s">Sample</span>':''}</li>`).join('')}</ul>`:'<div class="empty">Nothing yet.</div>'}</section>
+  <div style="display:grid;gap:24px;align-content:start">
+   <section class="panel"><div class="ph"><h2>Needs attention</h2></div>${samples.length?`<div class="warn">${samples.length} ${samples.length===1?'entry is':'entries are'} still sample content. Edit and save each one with real details before sharing the site.</div><ul class="feed">${samples.slice(0,5).map(({it,k})=>`<li data-k="${k}" data-id="${esc(it.id)}"><span class="th">${thumb(it,k)}</span><span class="t"><b>${esc(it.title)}</b><span>${esc(COLS[k].label)}</span></span></li>`).join('')}</ul>`:'<div class="empty">All entries have real content.</div>'}</section>
+   <section class="panel"><div class="ph"><h2>Latest announcements</h2><a class="btn sm" href="#announcements">All</a></div>${ann.length?`<ul class="feed">${ann.map(it=>`<li data-k="announcements" data-id="${esc(it.id)}"><span class="t"><b>${esc(it.title)}</b><span>${fmtDate(it.date)}${it.place?' · '+esc(it.place):''}</span></span>${it.featured?'<span class="chip f">Pinned</span>':''}</li>`).join('')}</ul>`:'<div class="empty">No announcements.</div>'}</section>
+   <section class="panel"><div class="ph"><h2>Quick add</h2></div><div class="quick">${KEYS.map(k=>`<button class="btn sm" type="button" data-new="${k}">+ ${esc(one(k))}</button>`).join('')}</div></section>
+  </div>
+ </div>`;
+}
+function renderTable(){
+ const q=$('#filter').value.trim().toLowerCase(),k=view,ann=k==='announcements';
+ const list=sortList(k,state[k]).filter(it=>!q||[it.title,it.place,it.body,tagsOf(it).join(' ')].join(' ').toLowerCase().includes(q));
+ $('#view').innerHTML=`<div class="panel">${list.length?`<table><thead><tr><th>${ann?'Headline':'Name'}</th><th>Status</th><th>${ann?'Date':'Updated'}</th><th><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead><tbody>${list.map(it=>`<tr data-k="${k}" data-id="${esc(it.id)}"><td><div class="nm"><span class="th">${thumb(it,k)}</span><div><b>${esc(it.title)}</b><span>${esc(ann?(it.place||''):it.place)}${!ann&&it.price?' · '+esc(it.price):''}</span></div></div></td><td class="st">${it.featured?`<span class="chip f">${ann?'Pinned':'Featured'}</span> `:''}${it.sample?'<span class="chip s">Sample</span>':''}${!it.featured&&!it.sample?'<span class="chip">Published</span>':''}</td><td class="when wh">${ann?fmtDate(it.date):when(it.updated)}</td><td class="act"><button class="btn sm" type="button" data-edit="${esc(it.id)}">Edit</button><button class="btn sm danger${armed===it.id?' armed':''}" type="button" data-del="${esc(it.id)}">${armed===it.id?'Confirm delete':'Delete'}</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${q?'Nothing matches that filter.':`No ${esc(COLS[k].label.toLowerCase())} yet. Use “+ New” to add one.`}</div>`}</div>`;
+}
+
+function openEditor(k,id){
+ editK=k;editing=id||null;isNew=!id;armed=null;
+ const it=id?state[k].find(x=>x.id===id)||{}:{};draftImg=okId(it.img)?it.img:'';
+ $('#dTitle').textContent=(id?'Edit ':'New ')+one(k);$('#saveBtn').textContent=id?'Save changes':'Publish';status('');
+ renderForm(it);$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
+ setTimeout(()=>{const f=$('#ed [name=title]');f&&f.focus()},250);
+}
+function closeEditor(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');editing=null}
+function renderForm(it){
+ const c=COLS[editK],val=k=>k==='tags'?tagsOf(it).join(', '):(it[k]??'');
+ const field=([k,l,t])=>t==='area'?`<label>${l}<textarea name="${k}">${esc(val(k))}</textarea></label>`:`<label>${l}<input name="${k}" type="${t||'text'}" value="${esc(val(k))}"${k==='title'?' required':''}></label>`;
+ const short=c.f.filter(x=>x[2]!=='area'&&x[0]!=='title'),long=c.f.filter(x=>x[2]==='area');
+ $('#ed').innerHTML=`${field(c.f[0])}<div class="two">${short.map(field).join('')}</div>${long.map(field).join('')}
+ ${editK!=='announcements'?`<div class="two"><label>Cover illustration<select name="art">${['reef','beach','pool','room','boat','mountain','church'].map(a=>`<option${(it.art||c.art)===a?' selected':''}>${a}</option>`).join('')}</select></label><label>Photo (optional)<input type="file" accept="image/*" id="img"></label></div><div class="prev" id="prev"></div><div id="rmWrap"></div>`:''}
+ <label class="chk"><input type="checkbox" name="featured"${it.featured?' checked':''}>${editK==='announcements'?'Pin to the top of announcements':'Feature this listing'}</label>
+ ${it.sample?'<p class="chip s" style="justify-self:start">Sample content: saving replaces the sample flag</p>':''}`;
+ preview();
+}
+function preview(){
+ const p=$('#prev');if(!p)return;const f=$('#ed');
+ p.innerHTML=okId(draftImg)?`<img src="/_blob/${esc(draftImg)}" alt="">`:art(f.art.value,h(f.title.value||'x'));
+ $('#rmWrap').innerHTML=draftImg?'<button class="btn sm" type="button" id="rmImg">Remove photo</button>':'';
+}
+const status=(m,err)=>{const s=$('#st');s.textContent=m;s.className='st'+(err?' err':'')};
+
+async function save(e){
+ e.preventDefault();const k=editK,f=new FormData($('#ed')),d={};
+ for(const[key]of COLS[k].f)d[key]=String(f.get(key)||'').trim();
+ if(!d.title){status('Please enter a name.',true);return}
+ if(d.tags!==undefined)d.tags=d.tags.split(',').map(s=>s.trim()).filter(Boolean);
+ if(k!=='announcements'){d.art=f.get('art');d.img=draftImg||''}
+ d.featured=!!f.get('featured');d.updated=Date.now();
+ const id=editing||(d.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40).replace(/^-|-$/g,'')||'item')+'-'+Date.now().toString(36);
+ if(!db){const i=state[k].findIndex(x=>x.id===id);i>=0?state[k][i]={id,...d}:state[k].push({id,...d});closeEditor();render();toast('Preview only: not saved. Open the portal on claude.ai as an editor to save.',true);return}
+ status('Saving…');$('#saveBtn').disabled=true;
+ try{await db.collection(k).doc(id).set(d);closeEditor();toast(isNew?'Published to the site.':'Changes saved.')}
+ catch(err){status('Could not save: you may not have edit access.',true)}
+ finally{$('#saveBtn').disabled=false}
+}
+async function del(k,id){
+ if(armed!==id){armed=id;render();clearTimeout(del.t);del.t=setTimeout(()=>{armed=null;render()},4000);return}
+ armed=null;
+ if(!db){state[k]=state[k].filter(x=>x.id!==id);render();toast('Removed (preview only).');return}
+ try{await db.collection(k).doc(id).delete();toast('Deleted.')}catch(e){toast('Could not delete: no edit access.',true)}
+ render();
+}
+async function upload(file){
+ if(!assets){status('Photo upload needs editor access on claude.ai.',true);return}
+ if(file.size>8e6){status('Please choose an image under 8 MB.',true);return}
+ status('Uploading photo…');
+ try{const r=await assets.upload(file);draftImg=r.id;preview();status('Photo attached. Remember to save.')}catch(e){status('Upload failed. Try a smaller JPEG or PNG.',true)}
+}
+
+function route(){const v=location.hash.slice(1);view=v===''||v==='dashboard'||!COLS[v]?'dashboard':v;armed=null;$('#filter').value='';render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#filter').addEventListener('input',renderTable);
+$('#newBtn').addEventListener('click',()=>openEditor(view==='dashboard'?'announcements':view));
+$('#view').addEventListener('click',e=>{
+ const n=e.target.closest('[data-new]');if(n)return openEditor(n.dataset.new);
+ const d=e.target.closest('[data-del]');if(d){e.stopPropagation();return del(view,d.dataset.del)}
+ const r=e.target.closest('[data-id]');if(r)openEditor(r.dataset.k||view,r.dataset.id);
+});
+$('#ed').addEventListener('submit',save);
+$('#ed').addEventListener('click',e=>{if(e.target.id==='rmImg'){draftImg='';preview()}});
+$('#ed').addEventListener('change',e=>{if(e.target.id==='img'&&e.target.files[0])upload(e.target.files[0]);if(e.target.name==='art')preview()});
+$('#ed').addEventListener('input',e=>{if(e.target.name==='title')preview()});
+for(const id of ['#dClose','#dCancel','#scrim'])$(id).addEventListener('click',closeEditor);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('on'))closeEditor()});
+
+route();
+M.useAssets().then(a=>{assets=a});
+M.connect(state,live,render).then(d=>{db=d;render()});
+}
+</script>
+</body>
+</html>

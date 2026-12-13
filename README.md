@@ -9,12 +9,17 @@ A tourism website for Mabini, Batangas and the Anilao coast, with a built-in con
 - Announcements bar ("Latest") plus a full announcements list with pinned items
 - Cards for destinations, resorts, hotels and activities, with location, rate, contact, tags and a "Featured" flag
 - "Getting to Mabini" travel section
-- **Admin / CMS** at `index.html#admin`: add, edit and delete entries in every section, upload photos or pick a built-in cover illustration, and feature or pin items
+- **Admin portal** at `admin.html`, separate from the public site:
+  - Dashboard with counts, recently updated entries, sample entries still to replace, latest announcements and quick-add buttons
+  - A page per section with a filterable table, status badges (Featured, Pinned, Sample) and a slide-in editor
+  - Add, edit and delete entries, upload photos or pick a built-in cover illustration, and feature or pin items
 
 ## Project structure
 
 ```
-index.html       The whole site: HTML, CSS and JavaScript in one file
+index.html       Public tourism site
+admin.html       Admin portal (CMS) for editors
+shared.js        Data model, sample content and helpers used by both pages
 logo.png         Seal of the Municipality of Mabini (used with permission)
 data/seed.json   Starter content (sample entries), grouped by collection
 ```
@@ -33,7 +38,7 @@ python3 -m http.server 8080
 
 The site was first published as a Claude artifact. There, saved content lives in the artifact's database (`claude.use("db")`) and photos in its asset store (`claude.use("assets")`). Only the site's editors can write.
 
-Hosted anywhere else, those services aren't available, so the page falls back to the sample content built into `index.html`. The Admin panel still works in **preview mode**: changes show on screen but aren't saved. To make the CMS save content on your own hosting, replace the `db` and `assets` calls near the end of the script with a backend such as Supabase or Firebase. The data shape is the one in `data/seed.json`.
+Hosted anywhere else, those services aren't available, so both pages fall back to the sample content in `shared.js`. The admin portal still works in **preview mode**: changes show on screen but aren't saved. To make the CMS save content on your own hosting, replace `connect()` and `useAssets()` in `shared.js`, and the `db.collection(...)` calls in `admin.html`, with a backend such as Supabase or Firebase, and add editor sign-in. The data shape is the one in `data/seed.json`.
 
 ### Data model
 
